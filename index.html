@@ -317,7 +317,61 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
-  </style>
+  .extension { border-top: 1px solid var(--line); padding-block: clamp(34px, 5vw, 70px); }
+.extension:nth-of-type(even) { background: var(--cream); }
+.extension h2 { margin-bottom: 12px; }
+.extension .section-intro { max-width: 66ch; margin-bottom: 18px; }
+.extension p + p { margin-top: 9px; }
+.extension a { text-underline-offset: 3px; }
+.court-diagram { background: var(--dark); color: var(--cream); border-radius: 9px; padding: 12px 16px; margin-block: 15px; }
+.court-diagram span { color: var(--orange-light); }
+.reference { max-width: 78ch; }
+.reference :is(h3, h4, p) { margin-block: 10px; }
+.extension details { margin-top: 16px; border-top: 1px solid var(--line); padding-block: 8px; }
+.extension summary { cursor: pointer; font-weight: 750; padding: 5px 0; }
+.court-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 0; padding: 0; }
+.court-card { border: 1px solid var(--line); background: var(--cream); padding: 16px; min-width: 0; border-radius: 10px; }
+.court-card :is(h3, dt) { font-size: 1.13rem; font-weight: 800; }
+.court-card dd { margin-inline: 0; }
+.court-card h3 + p, .court-card dt + dd { margin-top: 5px; }
+.court-card > a { display: inline-block; margin-top: 10px; color: var(--orange); font-weight: 750; }
+.court-controls, .court-actions { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 16px; }
+.court-controls label { flex: 1 1 135px; max-width: 260px; display: grid; gap: 4px; font-weight: 700; font-size: .86rem; }
+.finder-controls label { flex-basis: 190px; }
+.court-controls input, .court-controls select, .court-card textarea { color: var(--ink); background: var(--cream); border: 1px solid #938577; padding: 8px 10px; border-radius: 6px; min-height: 42px; font: inherit; min-width: 0; }
+.court-card textarea { width: 100%; min-height: 138px; resize: vertical; margin-top: 7px; font-size: .96rem; }
+.court-button { border: 1px solid var(--line); padding: 8px 11px; border-radius: 6px; color: var(--ink); background: var(--cream); min-height: 42px; font-size: .9rem; font-weight: 700; }
+.result-count { color: var(--muted); margin: 10px 0; min-height: 1.4em; }
+.comparison-scroll { overflow-x: auto; }
+.comparison-table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+.comparison-table caption { text-align: left; color: var(--muted); margin-bottom: 8px; }
+.comparison-table th { background: var(--dark); color: var(--cream); text-align: left; }
+.comparison-table td, .comparison-table th { padding: 11px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.comparison-table td:first-child { min-width: 145px; }
+.mobile-tools { display: none; }
+.court-muted { color: var(--muted); font-size: .92rem; }
+.finder-result { margin-top: 14px; max-width: 680px; }
+#safe-checklist { max-width: 730px; }
+#safe-checklist fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+#safe-checklist legend { font-weight: 800; margin-bottom: 6px; }
+#checks label { display: grid; grid-template-columns: 20px 1fr; align-items: start; gap: 8px; padding: 7px 0; cursor: pointer; }
+#checks input { margin: .32em 0 0; accent-color: var(--orange); }
+#check-count { margin-right: auto; }
+@media (max-width: 960px) { .court-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 700px) {
+  .comparison-scroll { display: none; }
+  .mobile-tools { display: grid; }
+  .court-grid { grid-template-columns: minmax(0,1fr); }
+  .court-controls label { max-width: none; }
+}
+
+  .guide-index { display: flex; flex-wrap: wrap; gap: 7px 14px; margin-block: 12px 19px; }
+.guide-index a { font-size: .9rem; font-weight: 750; color: var(--orange); }
+@media (max-width: 850px) { .nav-bar, .nav-links { flex-wrap: wrap; } .nav-bar { padding-block: 12px; } }
+.reference table { width: 100%; border-collapse: collapse; margin-block: 12px; }
+.reference :is(th,td) { padding: 6px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.resource-grid { margin-top: 20px; }
+</style>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -328,7 +382,8 @@ button { cursor: pointer; }
         <a href="#basics">The basics</a>
         <a href="#play">Play</a>
         <a href="#prompt">Prompt lab</a>
-        <a href="#quiz">Quiz</a>
+        <a href="#finder">Tool finder</a>
+        <a href="#resources">Resources</a>
       </nav>
     </div>
   </header>
@@ -351,6 +406,10 @@ button { cursor: pointer; }
     <section class="learn" id="basics" aria-labelledby="basics-title">
       <div class="wrap">
         <h2 class="section-title" id="basics-title">The basics</h2>
+        <nav class="guide-index" aria-label="Explore the guide">
+          <a href="#ecosystem">AI ecosystem</a><a href="#compare">Compare tools</a><a href="#quiz">Quick quiz</a>
+          <a href="#library">Prompt library</a><a href="#cases">Use cases</a><a href="#safe">Safe use</a><a href="#glossary">Glossary</a>
+        </nav>
         <div class="cards">
           <article class="card">
             <span class="card-mark" aria-hidden="true">∷</span>
@@ -412,7 +471,7 @@ button { cursor: pointer; }
         <div class="prompt-output">
           <p class="kicker">Your prompt</p>
           <blockquote id="built-prompt" aria-live="polite"></blockquote>
-          <p class="note">Compare it with “Help me practice.” Which details would make the answer easier to use?</p>
+          <p class="note">Compare it with “Help me practice.” Which details would make the answer easier to use? A coach or trusted adult can help you decide which drills are safe for you.</p>
         </div>
       </div>
     </section>
@@ -426,6 +485,230 @@ button { cursor: pointer; }
         <div class="game" id="quiz-panel"></div>
       </div>
     </section>
+      <section class="extension" id="ecosystem" aria-labelledby="ecosystem-title">
+      <div class="wrap">
+        <h2 class="section-title" id="ecosystem-title">Who does what?</h2>
+        <p class="section-intro">A company builds or runs the service. A model family groups related models. A model is a specific trained version. An app is where you use it. A feature is something it lets you do.</p>
+        <p class="court-diagram">Example: OpenAI <span aria-hidden="true">→</span> GPT <span aria-hidden="true">→</span> GPT-4.1 <span aria-hidden="true">→</span> ChatGPT <span aria-hidden="true">→</span> Draft a recap</p>
+        <p>GPT-4.1 is an example release. The model picker and features you see can change. A wrapper can give you one interface for several model providers. An orchestration tool sends different steps to models, search, or other tools.</p>
+        <details><summary>Meet the AI ecosystem</summary><div class="reference"><h3 id="the-ai-lineup">The AI lineup</h3>
+<p>The same AI model can play in more than one app. Learn the roles so you know what you are choosing, who handles what you type and which sources you can verify.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>What it means</th>
+<th>Basketball example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Company</td>
+<td>An organization that builds a model, runs an app or does both</td>
+<td>A company might build the scoreboard or run the arena. OpenAI builds GPT models and operates ChatGPT.</td>
+</tr>
+<tr class="even">
+<td>Model family</td>
+<td>A group of related trained models</td>
+<td>A team name identifies the lineup. GPT, Gemini, Claude and Llama are examples of model families.</td>
+</tr>
+<tr class="odd">
+<td>Specific model</td>
+<td>One particular trained release</td>
+<td>A player is one member of the lineup. GPT-4o and Llama 3.1 8B are examples of named releases. The available options in an app can change.</td>
+</tr>
+<tr class="even">
+<td>Platform or app</td>
+<td>The screen or service through which you use one or more models</td>
+<td>An arena gives you access to the action. ChatGPT is an app. The words Claude and Gemini can each name a family and an app.</td>
+</tr>
+<tr class="odd">
+<td>Feature</td>
+<td>One function available in the app</td>
+<td>Instant replay is one part of the arena experience. File upload, voice and web search are features when offered.</td>
+</tr>
+<tr class="even">
+<td>Wrapper or multi-model interface</td>
+<td>A single app that offers access to models from different places</td>
+<td>One sports channel can show games from different leagues. Poe is an example of an interface that hosts multiple bots and models.</td>
+</tr>
+<tr class="odd">
+<td>Orchestration</td>
+<td>Software that coordinates several models, sources or steps</td>
+<td>A coach plans who starts a play, who screens and who passes. An app can send a question to search, pass the results to a model and then format its summary.</td>
+</tr>
+<tr class="even">
+<td>Agent</td>
+<td>A system that can choose and carry out multiple steps with the tools and permissions it has</td>
+<td>It might plan a scouting summary, look up several public pages and combine them into a draft. Ask an adult before giving an app permissions or using a tool that can act on an account.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="how-the-ecosystem-is-organized">How the ecosystem is organized</h4>
+<ul>
+<li>Model makers develop trained software. Examples include OpenAI (GPT), Anthropic (Claude), Google (Gemini), Meta (Llama), Microsoft (Phi), Alibaba (Qwen), Mistral AI (Mistral) and DeepSeek (DeepSeek).</li>
+<li>General assistants such as ChatGPT, Gemini and Microsoft Copilot can draft a recap, rewrite an explanation or help organize a fictional box score. They require human review.</li>
+<li>Search assistants such as Perplexity help find source links. An AI browser, such as Perplexity’s Comet, can also work with pages or tabs under its browser permissions. For a real score, open the official league, event or school athletics page yourself.</li>
+<li>Source notebooks such as Gemini Notebook, formerly NotebookLM, work with materials you choose. A tutor such as Khanmigo can support a learning activity through a parent- or school-approved arrangement. Ask for a hint and then do the calculation. <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/">Google’s product update</a></li>
+<li>Multimodal tools can work with two or more forms of material, such as text, images and audio. An approved adult can try a teacher-drawn play diagram without player names. Compare the result with the drawing before using it.</li>
+<li>Builders such as Lovable turn a written brief into a prototype. Treat generated screens as drafts until you have tried the quiz, navigation, mobile layout and any privacy settings.</li>
+</ul>
+<p>Model family names and app names only tell part of the story. Some apps combine models, search engines, image generators or other services. Ask which provider receives your input, especially in an adult-led demonstration of a multi-model app.</p>
+<h4 id="open-weights-and-open-source">Open weights and open source</h4>
+<p>Weights are numbers adjusted during model training. An open-weight release makes those learned numbers available under published terms. A school IT team may be able to run a copy locally, depending on the hardware, software and license. The license can limit particular uses or redistribution. Local operation may reduce outside transfers when the whole setup works offline. Hardware, maintenance, security and opportunities for research or customization still matter. A school should check whether an interface sends data anywhere else and what it keeps in logs.</p>
+<p>The Open Source Initiative also requires freedoms to use, study, modify and share an open-source AI system and access to suitable information about training data, code and model parameters. Check the terms for the particular release. Downloadable weights alone do not establish full open-source status. <a href="https://opensource.org/ai/open-source-ai-definition">Open Source AI Definition</a></p>
+<h4 id="choose-a-tool-for-the-job">Choose a tool for the job</h4>
+<table>
+<thead>
+<tr class="header">
+<th>If you want to…</th>
+<th>Start here</th>
+<th>Check before using the result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Write a caption or short recap</td>
+<td>A parent- or school-approved writing assistant</td>
+<td>Give it fictional notes and check every detail against the notes.</td>
+</tr>
+<tr class="even">
+<td>Check a current score or rule</td>
+<td>The official league, event or school athletics page. AI search can help you find it.</td>
+<td>Check the competition, season and date. Rules may differ across leagues.</td>
+</tr>
+<tr class="odd">
+<td>Ask about a source sheet</td>
+<td>A teacher-approved source notebook, or read the sheet yourself</td>
+<td>Open the cited passage and see whether it supports the answer.</td>
+</tr>
+<tr class="even">
+<td>Work out a shooting percentage</td>
+<td>Pencil and paper, a calculator or an approved tutor that offers hints</td>
+<td>Put makes over attempts. Recalculate independently before quoting the result.</td>
+</tr>
+<tr class="odd">
+<td>Make an original diagram or narrated explainer</td>
+<td>An approved image or voice tool</td>
+<td>Check arrows, labels and captions. Use original material and keep faces, voices and private details out.</td>
+</tr>
+<tr class="even">
+<td>Make a basketball vocabulary quiz</td>
+<td>An adult-approved app builder or a simple paper mockup</td>
+<td>Test the answer key, keyboard navigation, data collection and sharing settings.</td>
+</tr>
+<tr class="odd">
+<td>Ask about an injury or a private issue</td>
+<td>A trusted adult, coach, school nurse or another qualified person as appropriate</td>
+<td>Keep health details and private information out of the tool.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prepared 11 December 2026.</strong> Product names and example releases identify representative tools, not a promise about which features any account can use. Before sharing or presenting the guide, open each official product page and recheck model availability, prices, region, account settings, age eligibility and school approval. The access labels are suggested checks. They do not guarantee free use, school licensing or a permitted age. Use the activities in this guide without opening any third-party account. Never upload phone numbers, real school schedules, addresses, private team chat, identifiable photos or player health information. Ask an adult about any link, signup or sharing decision.</p>
+</div></details>
+        <details><summary>Six ways to picture it</summary><div id="analogies" class="court-grid"></div></details>
+        <details><summary>What can these tools do?</summary><div id="capabilities" class="court-grid"></div></details>
+        <details><summary>Common myths</summary><div id="myths" class="court-grid"></div></details>
+      </div>
+    </section>
+
+    <section class="extension" id="compare" aria-labelledby="compare-title">
+      <div class="wrap">
+        <h2 class="section-title" id="compare-title">Compare tools</h2>
+        <p class="section-intro">Find a tool type for your task. Check the provider’s rules and ask a trusted adult or teacher before using a service. Prices, age rules, models, and features can change.</p>
+        <form id="compare-filters" class="court-controls">
+          <label for="tool-search">Search tools<input id="tool-search" type="search" placeholder="Try research or recap"></label>
+          <label for="cap-filter">Capability<select id="cap-filter" data-field="capabilities"></select></label>
+          <label for="access-filter">Access and cost<select id="access-filter" data-field="access"></select></label>
+          <label for="privacy-filter">Privacy setup<select id="privacy-filter" data-field="privacy"></select></label>
+          <label for="ease-filter">Ease of use<select id="ease-filter" data-field="ease"></select></label>
+          <label for="use-filter">Tool type<select id="use-filter" data-field="type"></select></label>
+          <button class="court-button" type="reset">Clear filters</button>
+        </form>
+        <p id="tool-count" class="result-count" role="status"></p>
+        <div class="comparison-scroll" role="region" aria-label="Tool comparison table" tabindex="0"><table class="comparison-table">
+          <caption>Illustrative model examples. Verify current access with the provider before use.</caption>
+          <thead><tr><th scope="col">Tool and provider</th><th scope="col">Family and model</th><th scope="col">Basketball use</th><th scope="col">Access and checks</th></tr></thead>
+          <tbody id="tool-rows"></tbody>
+        </table></div>
+        <div id="tool-cards" class="court-grid mobile-tools"></div>
+      </div>
+    </section>
+
+    <section class="extension" id="finder" aria-labelledby="finder-title">
+      <div class="wrap">
+        <h2 class="section-title" id="finder-title">Tool finder</h2>
+        <p class="section-intro">Tell us what you need and get a tool type to try. The quiz runs on this page. Use the options without typing personal details.</p>
+        <form id="finder-form" class="court-controls finder-controls">
+          <label for="finder-task">What are you making?<select name="task" id="finder-task" required>
+            <option value="">Choose one</option><option value="draft">A recap or explanation</option><option value="source">A fact check</option><option value="image">A poster or diagram</option><option value="data">A stats comparison</option><option value="build">A website or quiz</option><option value="voice">A voice or language exercise</option>
+          </select></label>
+          <label for="finder-sources">Need current info or sources?<select name="sources" id="finder-sources" required></select></label>
+          <label for="finder-private">Would it involve personal info?<select name="personal" id="finder-private" required></select></label>
+          <label for="finder-cost">Do you need free access?<select name="cost" id="finder-cost" required></select></label>
+          <label for="finder-level">Are you new to AI?<select name="beginner" id="finder-level" required></select></label>
+          <div class="court-actions"><button class="action" type="submit">Find a tool type</button><button class="court-button" type="reset">Reset</button></div>
+        </form>
+        <div id="finder-result" class="court-card finder-result" tabindex="-1" hidden></div>
+      </div>
+    </section>
+
+    <section class="extension" id="library" aria-labelledby="library-title">
+      <div class="wrap">
+        <h2 class="section-title" id="library-title">Prompt library</h2>
+        <p class="section-intro">Pick a starter and edit it for your task. Keep names, school details, and private information out of your prompt.</p>
+        <p><strong>Build a clear prompt</strong> with a role, task, context, audience, format, constraints, and quality check. Ask the tool to flag missing facts and revise one part at a time. Example: “Act as a youth sports reporter. Write a 60-word recap for new fans using only these fictional scores. Mark details I did not give you.”</p>
+        <div class="court-controls"><label for="prompt-category">Prompt category<select id="prompt-category"></select></label></div>
+        <p id="prompt-status" class="result-count" role="status"></p>
+        <div id="prompt-cards" class="court-grid"></div>
+      </div>
+    </section>
+
+    <section class="extension" id="cases" aria-labelledby="cases-title">
+      <div class="wrap">
+        <h2 class="section-title" id="cases-title">Basketball use cases</h2>
+        <p class="section-intro">Explore practical ways to read a box score, explain a rule, practise reporting, or make something for fans.</p>
+        <div class="court-controls"><label for="case-search">Search cases<input id="case-search" type="search" placeholder="Try box score"></label><label for="case-category">Case category<select id="case-category"></select></label></div>
+        <p id="case-count" class="result-count" role="status"></p>
+        <div id="case-cards" class="court-grid"></div>
+      </div>
+    </section>
+
+    <section class="extension" id="safe" aria-labelledby="safe-title">
+      <div class="wrap">
+        <h2 class="section-title" id="safe-title">Play responsibly</h2>
+        <p class="section-intro">Check the facts and protect information about yourself and your teammates. If an answer makes you uneasy, stop and ask a trusted adult.</p>
+        <form id="safe-checklist" class="court-card">
+          <fieldset><legend>Before you use or share an answer</legend><div id="checks"></div></fieldset>
+          <div class="court-actions"><p id="check-count" role="status"></p><button class="court-button" type="reset">Reset checklist</button></div>
+        </form>
+        <details><summary>Examples of risks and what to do</summary><div id="risks" class="court-grid"></div></details>
+      </div>
+    </section>
+
+    <section class="extension" id="glossary" aria-labelledby="glossary-title">
+      <div class="wrap">
+        <h2 class="section-title" id="glossary-title">Glossary</h2>
+        <div class="court-controls"><label for="glossary-search">Search terms<input id="glossary-search" type="search" placeholder="Try token or hallucination"></label></div>
+        <p id="term-count" class="result-count" role="status"></p>
+        <dl class="court-grid" id="terms"></dl>
+      </div>
+    </section>
+
+    <section class="extension" id="resources" aria-labelledby="resources-title">
+      <div class="wrap">
+        <h2 class="section-title" id="resources-title">Resources</h2>
+        <p class="section-intro">Review the full guide and use the drafts to make a class presentation or a printable handout.</p>
+        <div class="court-grid resource-grid">
+          <article class="court-card"><h3>Full guide</h3><p>Lessons, comparisons, prompts, use cases and sources.</p><a href="resources/full-guide.html">Read the full guide</a></article>
+          <article class="court-card"><h3>PDF guide draft</h3><p>A short printable introduction for basketball fans.</p><a href="resources/AI-Full-Court-Guide.pdf" download>Download PDF</a></article>
+          <article class="court-card"><h3>Infographic draft</h3><p>Five key ideas, five risks and five safe-use tips.</p><a href="resources/resource-drafts.html#infographic-content-draft">Read the infographic draft</a></article>
+          <article class="court-card"><h3>Presentation outline</h3><p>Fourteen slides with visuals and speaker notes.</p><a href="resources/resource-drafts.html#presentation-outline-draft">Read the slide outline</a></article>
+          <article class="court-card"><h3>Vibe-coding brief</h3><p>The site design and a detailed Lovable build prompt.</p><a href="resources/Lovable-Build-Prompt.txt" download>Download build prompt</a></article>
+        </div>
+      </div>
+    </section>
+
   </main>
   <footer class="footer">
     <div class="wrap">
@@ -797,5 +1080,197 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
+<script type="application/json" id="court-data">{"intro": "AI Full Court is for basketball fans ages 12–15 who want to ask better questions, understand game information and build creative projects. A large language model (LLM) learns patterns from examples. It generates text by predicting the next token, a small piece of text, from its instructions and context. That is how it can explain a rebound or write a recap, and why a fluent answer can still invent a final score. Compare claims with a reliable source. Use an adult-approved, age-appropriate tool, keep personal information out, and ask a trusted adult for help with unsafe or upsetting material.", "glossary": [{"term": "Large language model (LLM)", "definition": "A model trained on many examples to process and generate language.", "example": "Drafts an explanation of a rebound."}, {"term": "Generative AI", "definition": "AI that produces material such as text, images or audio from a request.", "example": "Drafts a chant for a fictional team."}, {"term": "Chatbot", "definition": "An interface that responds to messages in a conversation.", "example": "A chat window where you ask how a box score works."}, {"term": "Prompt", "definition": "The instructions, questions or material you give an AI tool.", "example": "Explain a rebound in two sentences for a new fan."}, {"term": "Output", "definition": "The content the tool creates in response to an input.", "example": "Two sentences describing a rebound."}, {"term": "Token", "definition": "A small piece of input or output, such as part of a word or punctuation.", "example": "A model may split a basketball word into multiple pieces."}, {"term": "Training", "definition": "Using many examples to adjust how a model responds.", "example": "A model picks up patterns connecting scores to sports recaps."}, {"term": "Fine-tuning", "definition": "Additional training that adjusts a model for particular tasks or behaviors.", "example": "Teach a model to produce a particular table format with a set of examples."}, {"term": "Context", "definition": "The instructions and material available to a model for its current response.", "example": "Give the fictional score and team names before asking for a recap."}, {"term": "Company", "definition": "An organization that builds models, runs AI products or does both.", "example": "A game studio can build an engine and sell an app."}, {"term": "Model family", "definition": "A named group of related models.", "example": "Think of related versions of a playbook."}, {"term": "Model", "definition": "A trained system that produces or helps produce an answer.", "example": "Two models can explain the same rule differently."}, {"term": "Platform", "definition": "A service that houses tools, accounts, settings or models.", "example": "A site that lets you choose different assistants."}, {"term": "App", "definition": "The website or application through which a person uses a service.", "example": "The page where you type a question about assists."}, {"term": "Feature", "definition": "A particular function offered inside a product.", "example": "File upload, voice or web search."}, {"term": "AI assistant", "definition": "A tool that helps a user complete tasks through a conversation or workflow.", "example": "Helps organize ideas for a fictional team poster."}, {"term": "AI browser", "definition": "A web browser with AI features that can work with permitted web pages.", "example": "Summarizes a public rules page you have open."}, {"term": "Wrapper", "definition": "An interface that packages another provider's model into a distinct product.", "example": "A headline maker may call a model built by another company."}, {"term": "Orchestration", "definition": "Coordinating several models, tools or steps for one job.", "example": "Search a rulebook, extract the relevant sentence and format a reference card."}, {"term": "Multimodal AI", "definition": "AI that works with more than one kind of information, such as text, images or audio.", "example": "Describes an unlabeled, fictional court diagram."}, {"term": "Reasoning", "definition": "Working through steps, comparing evidence or following constraints.", "example": "Checks whether points from free throws and baskets add to a total."}, {"term": "Deep research", "definition": "A feature that spends longer finding and summarizing multiple sources.", "example": "Collects rulebook links for comparing leagues."}, {"term": "AI agent", "definition": "A system that plans steps and uses permitted tools to complete a task.", "example": "Drafts a research checklist and gathers public sources for review."}, {"term": "Custom bot", "definition": "An assistant configured with reusable instructions or reference material.", "example": "A fictional stats tutor that always asks for your calculation before giving feedback."}, {"term": "Hallucination", "definition": "An unsupported or invented detail presented as if it were true.", "example": "A recap gives a player 30 points when the box score says 18."}, {"term": "Grounding", "definition": "Connecting a response to material that can be checked.", "example": "Point to the rulebook passage used for each answer."}, {"term": "Open weights", "definition": "Learned model settings that are available under a license.", "example": "A school IT club might run a permitted model on its own computer."}, {"term": "Source citation", "definition": "Information that helps a reader find the source behind a claim.", "example": "A league rulebook link and rule number that you can open."}], "cases": [{"title": "Read a fictional box score", "category": "Stats", "tool": "Drafting assistant", "prompt": "In a fictional game, Sam made 4 two-pointers, 2 three-pointers and 3 free throws. Show how to calculate Sam’s points.", "output": "A calculation and plain-language explanation.", "check": "Recalculate 8 + 6 + 3 = 17."}, {"title": "Catch an arithmetic mistake", "category": "Stats", "tool": "Spreadsheet assistant", "prompt": "A fictional team says its quarters were 12, 19, 14 and 16 points and its total was 63. Check the arithmetic and show the calculation.", "output": "A corrected total.", "check": "Add the four numbers yourself. They total 61."}, {"title": "Calculate shooting percentage", "category": "Stats", "tool": "Spreadsheet assistant", "prompt": "One fictional player made 6 of 15 shots. Explain the shooting percentage in three steps using this example.", "output": "A fraction, division and percentage.", "check": "The answer should be 40%. Attempts are the denominator."}, {"title": "Choose a chart", "category": "Stats", "tool": "Data or drafting assistant", "prompt": "Suggest a chart for fictional quarter totals of 8, 17, 11 and 15. Give the title, axis labels and one observation.", "output": "A plan for a four-bar chart.", "check": "Label the quarters and start the bar axis at zero."}, {"title": "Explain a rebound", "category": "Learn", "tool": "Drafting assistant", "prompt": "Explain offensive and defensive rebounds for a new fan. Use two made-up possessions and a one-question check.", "output": "Two examples and a short quiz.", "check": "Check which team shot the ball and which team recovered it."}, {"title": "Read a court diagram", "category": "Learn", "tool": "Multimodal assistant", "prompt": "Describe the labeled areas in my original court sketch. If you do not recognize a label, say what is unclear.", "output": "A list of labels and uncertainties.", "check": "Compare each label to the drawing. Use a sketch without names or photos."}, {"title": "Check a league rule", "category": "Learn", "tool": "Source-linked search", "prompt": "Find a current official rulebook that explains the shot clock. Give the league, season or edition, link and rule number.", "output": "A rulebook lead and a short explanation.", "check": "Open the current official rulebook, then check its league and rule number."}, {"title": "Compare rulebooks", "category": "Learn", "tool": "Source-grounded assistant", "prompt": "Using only the two rulebook excerpts I supply, compare the listed game lengths. Give an edition and a rule reference for each.", "output": "Two comparable rows based on the supplied text.", "check": "Check both excerpts and keep the competitions separate."}, {"title": "Explain a term in two languages", "category": "Learn", "tool": "Translation assistant", "prompt": "Explain 'assist' in clear English and Spanish. Use a fictional pass-and-score example and flag wording that might vary by region.", "output": "A two-language definition and example.", "check": "Ask a fluent speaker or consult a trusted glossary."}, {"title": "Practice a rules quiz", "category": "Learn", "tool": "Drafting assistant", "prompt": "Use only this short rules excerpt to create three multiple-choice questions. Give one supported answer per question and a separate key.", "output": "A short quiz and an evidence-based key.", "check": "Read the rule aloud and rule out any second plausible answer."}, {"title": "Tell a close game story", "category": "Media", "tool": "Drafting assistant", "prompt": "Write a 70-word recap of this fictional game: Harbor Owls beat Ridge Comets 51–50 and scored on their last possession. Use only those facts.", "output": "A short fictional recap.", "check": "Remove any invented player or play details."}, {"title": "Check a viral claim", "category": "Media", "tool": "Source-linked search", "prompt": "Suggest a three-step way to check a screenshot claiming a record scoring night. Prioritize league records, date, opponent and official box score.", "output": "A verification plan.", "check": "Find the official source yourself. Avoid sharing account names or faces."}, {"title": "Compare headlines", "category": "Media", "tool": "Drafting assistant", "prompt": "Write a neutral and an exaggerated headline for the same invented 40–39 game, then label the words that change the tone.", "output": "Two headlines and a comparison.", "check": "Make sure both use the same result and label fiction."}, {"title": "Summarize a public excerpt", "category": "Media", "tool": "Source-grounded assistant", "prompt": "Summarize my short, permission-cleared game-report excerpt in three bullets. Preserve the result and label any detail the excerpt leaves unclear.", "output": "A compact summary with uncertainty marked.", "check": "Compare each bullet with the original and preserve attribution."}, {"title": "Storyboard a highlights video", "category": "Create", "tool": "Drafting assistant", "prompt": "Plan four storyboard panels for a 30-second animation about an invented buzzer-beater. Include captions and original visuals.", "output": "A panel list and caption draft.", "check": "Keep the fictional label and avoid real broadcast footage or logos."}, {"title": "Create an original team identity", "category": "Create", "tool": "Image generator or drafting assistant", "prompt": "Suggest three original names and a high-contrast emblem concept for an imaginary neighborhood team. Use geometric shapes without copying league logos.", "output": "Three original concepts.", "check": "Review for similarity to existing logos and for color contrast."}, {"title": "Make a glossary flashcard", "category": "Create", "tool": "Drafting assistant", "prompt": "Make a two-sided flashcard for 'turnover' with a fictional example and a non-example. Write for someone watching their first game.", "output": "A term card with examples.", "check": "Verify the examples against an appropriate rules source."}, {"title": "Write accessible captions", "category": "Create", "tool": "Drafting assistant", "prompt": "Write one plain-language caption and alt text for my original drawing of a player passing from the wing to a teammate at the top.", "output": "A short visible caption and separate image description.", "check": "Describe the action the picture shows without guessing identities."}, {"title": "Build a score calculator", "category": "Create", "tool": "App builder", "prompt": "Prototype a calculator for two-point baskets, three-point baskets and free throws. Use fictional test data and reject negative counts.", "output": "A small working calculator with input validation.", "check": "Test 0, 1, and 4/2/3 baskets. The last input should give 17 points."}, {"title": "Rehearse a commentary intro", "category": "Create", "tool": "Drafting or voice assistant", "prompt": "Draft a 15-second commentary intro for the fictional Harbor Owls and Ridge Comets. Include both team names and no player names.", "output": "A short script to read aloud.", "check": "Time it yourself and confirm invented names are clearly introduced."}, {"title": "Ask for feedback on a draft", "category": "Create", "tool": "Drafting assistant", "prompt": "Read my original fictional matchup preview. Identify one clear sentence, one confusing phrase and one question I can use to revise.", "output": "Three pieces of feedback.", "check": "Make your own revision and remove personal details before sharing."}, {"title": "Plan a fan trivia game", "category": "Create", "tool": "Drafting assistant", "prompt": "Plan three trivia rounds for a fictional basketball league. Use only the five facts I supply, give the answer key and mark any incomplete round.", "output": "A playable trivia plan and key.", "check": "Verify every answer against the supplied facts."}], "prompts": [{"title": "Explain a rule", "category": "Learn", "body": "Explain [goal] in plain English for a new basketball fan. Use one fictional possession and end with a one-question check. Flag any rule variation by league."}, {"title": "Create rulebook questions", "category": "Learn", "body": "Use only the authorized rulebook excerpt I provide. Write three questions and a separate answer key. Give an exact rule reference for each answer."}, {"title": "Compare sources", "category": "Media", "body": "Compare the two official excerpts I provide. List the author or organization, the date or edition, and the sentence that supports each claim. Mark claims the excerpts cannot verify."}, {"title": "Find an official box score", "category": "Stats", "body": "Help verify [goal]. List the official league or event source, the date, the two teams, and the figures to check. Present search leads and mark any missing evidence."}, {"title": "Calculate stats", "category": "Stats", "body": "Work from the fictional totals I give you. Show the formula, substitute the numbers and write the answer with units. Round only the final number."}, {"title": "Turn numbers into a chart", "category": "Stats", "body": "Recommend a chart for the fictional figures I provide. Explain the chart type, title, axis labels and one comparison supported by the figures."}, {"title": "Write a fictional recap", "category": "Media", "body": "Write a 70-word recap for [team] using only the invented score and events I supply. Label it Fictional and leave uncertain details out."}, {"title": "Spot an exaggerated headline", "category": "Media", "body": "Compare these original headlines about a fictional game. Underline words that imply certainty or drama and draft a neutral alternative with the same verified facts."}, {"title": "Describe an illustration", "category": "Create", "body": "Write concise alt text for my original basketball diagram. Name the action and relevant locations. Flag details too blurry to identify."}, {"title": "Develop an original logo brief", "category": "Create", "body": "Sketch a written design brief for the fictional team [team]. Use two high-contrast colors and original shapes. Keep all real-team logos, player likenesses and slogans out."}, {"title": "Practice a commentary script", "category": "Create", "body": "Draft a short commentary script for an invented game that takes [minutes] minutes to read aloud. Use the facts I provide and give me two places to pause."}, {"title": "Review a creative draft", "category": "Create", "body": "Give feedback on my draft using [goal] as the standard. Quote one strong phrase, identify one spot I could clarify, and ask a revision question."}], "risks": [{"title": "Made-up claims and overconfident answers", "example": "An AI recap invents a late basket and gives a confident score.", "action": "Check an official box score or the fictional inputs before sharing."}, {"title": "Outdated information", "example": "It explains last season's rule despite a new rulebook.", "action": "Open the official rulebook and read its edition and publication date."}, {"title": "Fake or incorrect citations", "example": "A link exists, but it leads to a different game or a different season.", "action": "Open the link and check that it actually supports the claim."}, {"title": "Bias", "example": "A highlight roundup ignores girls' leagues or smaller teams.", "action": "Choose a broader set of sources and review whose play is included."}, {"title": "Privacy", "example": "A local-team photo reveals faces, uniform names and location.", "action": "Keep names, faces, school, location, account details and schedules out. Use fictional examples."}, {"title": "Age and access limits", "example": "A friend suggests signing up with a false birth date.", "action": "Ask a parent, guardian or teacher which age-appropriate tool you can use and follow its rules."}, {"title": "Injury and exercise advice", "example": "A bot suggests playing through knee pain after guessing what caused it.", "action": "Ask a trusted adult for help and get guidance from an appropriate qualified professional."}, {"title": "Gambling", "example": "A prediction tool starts recommending cash bets.", "action": "Leave the site and tell a trusted adult. Use fictional numbers for stats practice."}, {"title": "Copyright and impersonation", "example": "A fake highlight uses a broadcaster's audio and a player's copied voice.", "action": "Use original media or permission-cleared sources and label invented content."}, {"title": "Overreliance", "example": "You paste a stats answer without working through the math.", "action": "Calculate it yourself and ask AI to spot differences after you have tried."}, {"title": "Schoolwork and disclosure", "example": "An AI recap is submitted as the student's own work despite class rules.", "action": "Follow assignment rules, credit permitted AI use and write your own final work."}, {"title": "Harassment and harmful output", "example": "An AI-generated meme insults a student or invents a rumor.", "action": "Stop sharing it and talk with a trusted adult. Use fictional names and respectful examples."}, {"title": "Unequal access", "example": "A group project assumes everyone has an account and a paid tool.", "action": "Use a pair activity or a paper alternative that meets the same goal."}, {"title": "Automatic actions", "example": "An assistant offers to share a draft with your contacts.", "action": "Keep it in a draft and ask a trusted adult before connecting accounts or posting."}], "checklist": ["I have approval from a parent, guardian or teacher to use this age-appropriate tool.", "My prompt is about a clear basketball or learning question.", "I kept names, photos, location, schedules, contact details and private school information out.", "I labeled invented teams, stats and game events as fictional.", "I recalculated numbers and checked rules, quotes and claims against sources I opened myself.", "I used original or permission-cleared material and followed school disclosure rules.", "I have a person check important decisions. Injury advice, unsafe claims and betting prompts go to a trusted adult."], "myths": [{"myth": "AI knows everything.", "reality": "An AI tool can miss the latest score or a local league rule. Check the official source."}, {"myth": "AI is always objective.", "reality": "Data and instructions influence which leagues, players and stories it highlights."}, {"myth": "Confidence proves accuracy.", "reality": "A confident recap can still give the wrong score. Verify the numbers."}, {"myth": "All AI tools are the same.", "reality": "A spreadsheet tool, a text assistant and a source search tool are suited to different tasks."}, {"myth": "ChatGPT is all AI.", "reality": "ChatGPT is one app in a much larger ecosystem."}, {"myth": "AI will do everyone's job.", "reality": "AI can help draft or organize information. People still make decisions, coach, report and check the facts."}, {"myth": "Only coders can use it.", "reality": "You can start with a plain question and one fictional score."}, {"myth": "Using AI is always cheating.", "reality": "Class rules define allowed help. Ask your teacher and disclose permitted use."}, {"myth": "AI always understands me.", "reality": "Tell it which team, time period and outcome you mean."}, {"myth": "AI search works exactly like a list of links.", "reality": "It can blend several pages into one answer. Open the sources and check the claims."}, {"myth": "Open weights guarantee safety.", "reality": "Safety depends on how the model is used, where it runs, and what information enters it."}, {"myth": "A longer answer is a better answer.", "reality": "A clear answer with verified facts is better than extra detail you cannot check."}], "capabilities": [{"name": "Text generation", "meaning": "Creates a first draft.", "example": "Write a fictional game recap."}, {"name": "Rewriting", "meaning": "Changes level, clarity or tone.", "example": "Rewrite a rule explanation for a first-time fan."}, {"name": "Summarization", "meaning": "Shortens supplied text.", "example": "Turn a short authorized rules excerpt into three bullets."}, {"name": "Research", "meaning": "Finds and compares possible sources.", "example": "Locate the official page for a game result."}, {"name": "Deep research", "meaning": "Works through a longer source-gathering task.", "example": "Collect official sources on how rulebooks vary by competition."}, {"name": "Data analysis", "meaning": "Examines numbers and tables.", "example": "Calculate a percentage from fictional shot totals."}, {"name": "Tutoring", "meaning": "Explains ideas step by step and offers practice.", "example": "Practice reading a box score."}, {"name": "Reasoning", "meaning": "Works through options, clues or constraints.", "example": "Compare two ways an invented score could add to 15 points."}, {"name": "Brainstorming", "meaning": "Suggests different ideas.", "example": "Name an original fictional team."}, {"name": "Coding", "meaning": "Drafts or explains computer instructions.", "example": "Create a points-counter function."}, {"name": "Vibe coding", "meaning": "Builds an app from a description in everyday language.", "example": "Prototype a basketball trivia site."}, {"name": "Image generation", "meaning": "Creates an image from a request.", "example": "Generate original artwork for an imaginary team."}, {"name": "Image analysis", "meaning": "Describes or interprets a provided picture.", "example": "Label an original drawing of a court."}, {"name": "Audio", "meaning": "Works with sounds, speech or transcripts.", "example": "Practice reading fictional commentary aloud."}, {"name": "Video", "meaning": "Plans, describes or sometimes generates clips.", "example": "Write a storyboard for an animation."}, {"name": "Custom bots", "meaning": "Reuse a set of instructions for repeated tasks.", "example": "Set up a small practice assistant for basketball terms."}, {"name": "Multilingual support", "meaning": "Explains or translates across languages.", "example": "Draft a bilingual fan glossary and have a fluent speaker review it."}, {"name": "File handling", "meaning": "Reads a supported document or table.", "example": "Identify columns in a fictional box-score CSV."}, {"name": "Agentic tasks", "meaning": "Coordinates several steps with permitted tools.", "example": "Collect public rulebook links for a human to review."}, {"name": "Browser use", "meaning": "Works with information on permitted web pages.", "example": "Find an official league rules page."}, {"name": "Personalization", "meaning": "Adjusts an answer to a stated need.", "example": "Ask for simpler vocabulary without sharing personal information."}, {"name": "Accessibility support", "meaning": "Produces an alternative format or clearer wording.", "example": "Draft alt text for a team poster you draw."}], "analogies": [{"name": "Car", "explanation": "The company builds the engine. The model family is the engine line, the model is a version, the app is the dashboard, and features are controls you can use."}, {"name": "Basketball shoes", "explanation": "A shoe company makes several lines and versions. A shop may sell more than one brand. Try on the version that suits a particular job."}, {"name": "Training gym", "explanation": "The coach uses drills to teach habits. A new drill in today's session provides context. The player still needs feedback when a habit produces a mistake."}, {"name": "Scoreboard", "explanation": "The numbers come from a scoring process. The scoreboard is the display you see. It can show fouls and the shot clock as separate features."}, {"name": "Broadcast desk", "explanation": "A producer chooses sources and tools. A commentator summarizes and presents them. Opening the box score helps you trace where a figure came from."}, {"name": "Playbook", "explanation": "A playbook family has different editions. A team's tablet is how players open one. Search and annotation are features of the tablet app."}], "tools": [{"name": "ChatGPT", "company": "OpenAI", "family": "GPT", "model": "GPT-4o, an example release", "type": "General assistant", "capabilities": ["Drafting", "Images", "Audio", "Data"], "access": "Check free access", "privacy": "Adult approval", "ease": "Easy", "use": "Turn a made-up box score into three short newspaper-style headlines.", "limit": "It can invent a crosstown rivalry or change a score from your notes.", "caution": "Use a pretend team name and compare every number with the original box score.", "source": "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview"}, {"name": "Claude", "company": "Anthropic", "family": "Claude", "model": "Sonnet, an example model line", "type": "General assistant", "capabilities": ["Drafting", "Data"], "access": "Check free access", "privacy": "Adult approval", "ease": "Easy", "use": "Help a teacher turn a public or fictional play-by-play into a short recap.", "limit": "A neat story may leave out an important possession.", "caution": "Treat this as an adult-led example. Check the provider's age rules before any account use.", "source": "https://www.anthropic.com/claude"}, {"name": "Gemini", "company": "Google", "family": "Gemini", "model": "Flash, an example model line", "type": "General assistant", "capabilities": ["Drafting", "Images"], "access": "Check free access", "privacy": "Adult approval", "ease": "Easy", "use": "With an approved account, ask what a hand-drawn diagram of a half court shows.", "limit": "It may mix up a pass arrow and a movement arrow.", "caution": "Use an original drawing without names or faces. Check the labels yourself.", "source": "https://gemini.google.com/"}, {"name": "Microsoft Copilot", "company": "Microsoft", "family": "Depends on the Copilot product", "model": "Varies by setup", "type": "General assistant", "capabilities": ["Drafting", "Sources", "Images"], "access": "Check free access", "privacy": "Adult approval", "ease": "Easy", "use": "Draft a fictional game-day poster with a clear title and three key details.", "limit": "Personal and school versions can have different tools and settings.", "caution": "Keep player details out of the draft and use original graphics.", "source": "https://www.microsoft.com/en-us/microsoft-copilot/for-individuals"}, {"name": "Perplexity", "company": "Perplexity", "family": "Sonar and other model choices where offered", "model": "Varies by setup", "type": "AI search", "capabilities": ["Sources", "Drafting"], "access": "Check free access", "privacy": "Adult approval", "ease": "Easy", "use": "Find the league's official page for a current game result and open it yourself.", "limit": "A real link can still point to the wrong match or fail to back up the answer.", "caution": "Check the exact league, date, teams and final score on the linked source.", "source": "https://www.perplexity.ai/en-GB/hub/products/search"}, {"name": "Gemini Notebook (formerly NotebookLM)", "company": "Google", "family": "Gemini-backed service", "model": "Varies by setup", "type": "Source notebook", "capabilities": ["Sources", "Drafting", "Audio"], "access": "School access", "privacy": "School-managed option", "ease": "Some setup", "use": "Ask questions about a teacher-approved sheet that explains a fictional league's rules.", "limit": "An answer can miss a rule or rely on the wrong part of the material you added.", "caution": "Add only material you have permission to share, and match each answer to the original sheet.", "source": "https://workspace.google.com/products/gemini-notebook/"}, {"name": "Khanmigo", "company": "Khan Academy", "family": "Provider models can change", "model": "Varies by setup", "type": "Learning tutor", "capabilities": ["Drafting"], "access": "School access", "privacy": "School-managed option", "ease": "Easy", "use": "Ask for a hint: how do you turn 6 successful shots out of 10 attempts into a percentage?", "limit": "It can misunderstand the question. You still do the arithmetic.", "caution": "Use only if a parent or school has approved it. Work out the example yourself afterward.", "source": "https://www.khanmigo.ai/"}, {"name": "Poe", "company": "Quora", "family": "Multiple model providers", "model": "Varies by setup", "type": "Multi-model interface", "capabilities": ["Drafting"], "access": "Check free access", "privacy": "Adult approval", "ease": "Some setup", "use": "In an adult-led demo, give two assistants the same invented box score and compare their summaries.", "limit": "Bots can have different creators, instructions and model providers.", "caution": "Check the selected bot and its data policy before use. Keep the example fictional.", "source": "https://help.poe.com/hc/en-us/articles/19944206309524-Poe-FAQs"}, {"name": "Lovable", "company": "Lovable", "family": "Builder models can change", "model": "Varies by setup", "type": "App builder", "capabilities": ["Building"], "access": "Check free access", "privacy": "Adult approval", "ease": "Some setup", "use": "Have an approved adult help turn a written brief into a browser quiz on basketball vocabulary.", "limit": "A convincing preview can hide wrong quiz answers, broken links or access settings.", "caution": "Use invented teams and test all buttons before sharing a prototype.", "source": "https://lovable.dev/build"}, {"name": "Llama in a school-managed app", "company": "Meta develops the model family; the school chooses the app and host", "family": "Llama", "model": "Llama 3.1 8B, an example release", "type": "Open-weight model", "capabilities": ["Drafting"], "access": "IT setup", "privacy": "Local setup", "ease": "IT help", "use": "Have school IT demonstrate a draft recap from fictional game notes on an approved machine.", "limit": "Downloaded weights need hardware and software, and another host may handle data differently.", "caution": "Ask school IT to review the license, hosting and logs. Keep input fictional, even in a demo.", "source": "https://ai.meta.com/resources/models-and-libraries/llama-downloads/"}]}</script>
+<script>
+(() => {
+  const data = JSON.parse(document.querySelector('#court-data').textContent);
+  const byId = (id) => document.getElementById(id);
+  const make = (tag, value, className) => {
+    const element = document.createElement(tag);
+    element.textContent = value;
+    if (className) element.className = className;
+    return element;
+  };
+  const card = (title, ...lines) => {
+    const article = make('article', '', 'court-card');
+    article.append(make('h3', title), ...lines.map((line) => make('p', line)));
+    return article;
+  };
+  const populateSelect = (element, values, placeholder) => {
+    element.append(new Option(placeholder, ''), ...[...new Set(values)].map((v) => new Option(v)));
+  };
+  const includesQuery = (query, ...values) => values.join(' ').toLowerCase().includes(query.trim().toLowerCase());
+  const count = (id, items, name) => {
+    byId(id).textContent = items.length ? items.length + ' ' + name + ' shown' : 'No matches. Try a different search or filter.';
+  };
+  const renderCards = (id, inputs, builder) => byId(id).replaceChildren(...inputs.map(builder));
+
+  renderCards('analogies', data.analogies, (a) => card(a.name, a.explanation));
+  renderCards('myths', data.myths, (m) => card(m.myth, m.reality));
+  renderCards('capabilities', data.capabilities, (c) => card(c.name, c.meaning, c.example));
+  renderCards('risks', data.risks, (r) => card(r.title, r.example, r.action));
+
+  const filters = [...document.querySelectorAll('#compare-filters select')];
+  for (const filter of filters) {
+    populateSelect(filter, data.tools.flatMap((tool) => tool[filter.dataset.field]), 'Any');
+  }
+  const officialLink = (tool) => {
+    const link = make('a', 'Official source: ' + tool.name);
+    link.href = tool.source;
+    return link;
+  };
+  const accessInfo = (tool) => [tool.access, tool.privacy, tool.ease].join(' · ');
+  const renderTools = () => {
+    const items = data.tools.filter((tool) =>
+      includesQuery(byId('tool-search').value, tool.name, tool.company, tool.family, tool.type, tool.use, ...tool.capabilities) &&
+      filters.every((filter) => !filter.value || [tool[filter.dataset.field]].flat().includes(filter.value)));
+    count('tool-count', items, 'tools');
+    byId('tool-rows').replaceChildren(...items.map((tool) => {
+      const row = document.createElement('tr');
+      const product = document.createElement('td');
+      product.append(make('strong', tool.name), make('p', tool.company + ' · ' + tool.type), officialLink(tool));
+      const model = document.createElement('td');
+      model.append(make('strong', tool.family), make('p', tool.model), make('p', tool.relationship || 'Check this app’s model settings.'));
+      const use = document.createElement('td');
+      use.append(make('p', tool.use), make('p', 'Limit: ' + tool.limit), make('p', tool.capabilities.join(', '), 'court-muted'));
+      const access = document.createElement('td');
+      access.append(make('p', accessInfo(tool)), make('p', tool.caution));
+      row.append(product, model, use, access);
+      return row;
+    }));
+    renderCards('tool-cards', items, (tool) => {
+      const item = card(tool.name, tool.company + ' · ' + tool.type, tool.family + ' · ' + tool.model,
+        tool.relationship || 'Check this app’s model settings.', tool.use, 'Limit: ' + tool.limit,
+        accessInfo(tool), tool.caution);
+      item.append(officialLink(tool));
+      return item;
+    });
+  };
+  byId('compare-filters').addEventListener('input', renderTools);
+  byId('compare-filters').addEventListener('submit', (event) => event.preventDefault());
+  byId('compare-filters').addEventListener('reset', () => setTimeout(renderTools, 0));
+  renderTools();
+
+  const finder = byId('finder-form');
+  for (const select of finder.querySelectorAll('select:not(#finder-task)')) {
+    select.append(new Option('Choose one', ''), new Option('Yes', 'yes'), new Option('No', 'no'));
+  }
+  const choices = {
+    private: ['Use fictional information first', 'Leave names, photos, health details and contact information out. Ask a teacher or trusted adult which workflow is allowed.'],
+    source: ['Use a source finder and check the original', 'Open an official league rulebook, schedule or box score. Match the date, teams or competition before repeating the claim.'],
+    image: ['Try a drawing or image tool', 'Make an original diagram of a fictional team. Check whether reuse is allowed and add a text description.'],
+    data: ['Try a spreadsheet or data tool', 'Use fictional or published numbers. Recalculate one row and check what each column measures.'],
+    build: ['Try a website builder with adult approval', 'Build a static quiz with invented teams. Check each answer, every button and the mobile layout.'],
+    voice: ['Try an approved voice or language tool', 'Use a fictional announcer script. Check pronunciation with an adult and avoid uploading recordings of other people.'],
+    draft: ['Try a drafting assistant', 'Give it a fictional score and audience, ask for a short recap and check that every detail came from your prompt.']
+  };
+  finder.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const answers = new FormData(finder);
+    const kind = answers.get('personal') === 'yes' ? 'private' :
+      answers.get('sources') === 'yes' ? 'source' : answers.get('task');
+    const [title, tip] = choices[kind];
+    const result = byId('finder-result');
+    result.replaceChildren(make('h3', title), make('p', tip));
+    if (answers.get('cost') === 'yes') {
+      result.append(make('p', 'Ask an adult about a free or school-provided option and check account requirements.'));
+    }
+    if (answers.get('beginner') === 'yes') {
+      result.append(make('p', 'Start with one example and compare the draft with your own answer.'));
+    }
+    result.hidden = false;
+    result.focus();
+  });
+  finder.addEventListener('reset', () => { byId('finder-result').hidden = true; });
+
+  const promptDrafts = new Map();
+  populateSelect(byId('prompt-category'), data.prompts.map((p) => p.category), 'All categories');
+  const promptCard = (prompt) => {
+    const article = card(prompt.title, prompt.category);
+    const id = 'prompt-text-' + data.prompts.indexOf(prompt);
+    const label = make('label', 'Customize this prompt', 'court-muted');
+    label.htmlFor = id;
+    const area = make('textarea', '');
+    area.id = id;
+    area.value = promptDrafts.get(id) ?? prompt.body;
+    area.addEventListener('input', () => promptDrafts.set(id, area.value));
+    const actions = make('div', '', 'court-actions');
+    const copy = make('button', 'Copy prompt', 'court-button');
+    const reset = make('button', 'Reset text', 'court-button');
+    reset.addEventListener('click', () => {
+      promptDrafts.delete(id);
+      area.value = prompt.body;
+      byId('prompt-status').textContent = 'Reset: ' + prompt.title;
+    });
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(area.value);
+        byId('prompt-status').textContent = 'Copied: ' + prompt.title;
+      } catch {
+        area.focus();
+        area.select();
+        byId('prompt-status').textContent = 'Text selected. Press Ctrl+C or Command+C to copy.';
+      }
+    });
+    actions.append(copy, reset);
+    article.append(label, area, actions);
+    return article;
+  };
+  const renderPrompts = () => {
+    const category = byId('prompt-category').value;
+    const prompts = data.prompts.filter((p) => !category || p.category === category);
+    count('prompt-status', prompts, 'prompts');
+    renderCards('prompt-cards', prompts, promptCard);
+  };
+  byId('prompt-category').addEventListener('change', renderPrompts);
+  renderPrompts();
+
+  populateSelect(byId('case-category'), data.cases.map((c) => c.category), 'All categories');
+  const renderCases = () => {
+    const category = byId('case-category').value;
+    const cases = data.cases.filter((c) => (!category || c.category === category) &&
+      includesQuery(byId('case-search').value, c.title, c.category, c.prompt, c.tool));
+    count('case-count', cases, 'cases');
+    renderCards('case-cards', cases, (c) => {
+      const article = card(c.title, c.category + ' · ' + c.tool);
+      const details = make('details', '');
+      details.append(make('summary', 'View prompt and checks'), make('p', c.prompt),
+        make('p', 'Expected output: ' + c.output), make('p', 'Before you use it: ' + c.check));
+      article.append(details);
+      return article;
+    });
+  };
+  byId('case-category').addEventListener('change', renderCases);
+  byId('case-search').addEventListener('input', renderCases);
+  renderCases();
+
+  const checklist = byId('safe-checklist');
+  byId('checks').replaceChildren(...data.checklist.map((line) => {
+    const label = make('label', '');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    label.append(input, make('span', line));
+    return label;
+  }));
+  const updateProgress = () => {
+    byId('check-count').textContent = checklist.querySelectorAll('input:checked').length + ' of ' + data.checklist.length + ' checked';
+  };
+  checklist.addEventListener('change', updateProgress);
+  checklist.addEventListener('reset', () => setTimeout(updateProgress, 0));
+  updateProgress();
+
+  const renderTerms = () => {
+    const terms = data.glossary.filter((g) => includesQuery(byId('glossary-search').value, g.term, g.definition, g.example));
+    count('term-count', terms, 'terms');
+    renderCards('terms', terms, (g) => {
+      const entry = make('div', '', 'court-card');
+      entry.append(make('dt', g.term), make('dd', g.definition), make('dd', g.example, 'court-muted'));
+      return entry;
+    });
+  };
+  byId('glossary-search').addEventListener('input', renderTerms);
+  renderTerms();
+})();
+</script>
 </body>
 </html>

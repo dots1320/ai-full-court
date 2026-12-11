@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Full Court · Complete Guide</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#241a16;background:#f9f5ea;line-height:1.55;--orange:#93310e}
+*{box-sizing:border-box}
+body{margin:0}
+main,.mast-inner,.footer-inner{width:min(100% - 2.5rem,62rem);margin:auto}
+.mast{background:#2a1d17;color:#fff9eb;padding:2.6rem 0 2rem;border-bottom:5px solid #cd6a35}
+.mast a{color:#ffdbc1}
+.mast a,.actions a{display:inline-flex;align-items:center;min-height:2.75rem}
+.mast h1{font-family:Georgia,serif;font-size:clamp(2.5rem,7vw,4.8rem);line-height:1;margin:.65em 0 .15em;letter-spacing:-.035em}
+.dek{font-size:clamp(1.1rem,2.5vw,1.4rem);margin:0}
+main{padding:1.75rem 0 3rem}
+nav{border:1px solid #cfbca7;padding:1rem 1.25rem;border-radius:.55rem;background:#fffaf2}
+nav h2{margin:0 0 .4rem;font-size:1.2rem}
+nav ul{columns:3;gap:1.6rem;margin:0;padding-left:1.2rem}
+nav li{break-inside:avoid}
+h2,h3,h4{line-height:1.22;margin-top:1.55em}
+h2{font-size:clamp(1.45rem,3.5vw,2rem);border-bottom:1px solid #cfbca7;padding-bottom:.35em}
+h3{font-size:1.2rem}
+h4{font-size:1.04rem;color:#87340e}
+p,blockquote{max-width:74ch}
+ul li{margin:.26rem 0}
+a{color:var(--orange);text-underline-offset:.16em}
+a:focus-visible,[tabindex]:focus-visible{outline:3px solid #ad410f;outline-offset:3px}
+.mast a:focus-visible{outline-color:#ffdbc1}
+.table-wrap{overflow-x:auto;margin:1.15rem 0}
+table{width:100%;min-width:30rem;border-collapse:collapse;background:#fffaf4}
+td,th{padding:.6rem .75rem;vertical-align:top;text-align:left;border:1px solid #cfbca7;overflow-wrap:break-word}
+th{background:#f0dfca}
+table tr:nth-child(even) td{background:#fbf0e4}
+blockquote{padding:.7rem 1rem;margin:.7rem 0;background:#fff8ee;border-left:.25rem solid #b36c3e}
+blockquote p{margin:0}
+footer{border-top:1px solid #cfbca7;padding:1.2rem 0}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
+@media(max-width:44rem){nav ul{columns:2}}
+@media(max-width:28rem){nav ul{columns:1}}
+@media print{
+  @page{margin:.55in}
+  :root{background:#fff;color:#000;font-size:10.5pt}
+  main,.mast-inner{width:100%}
+  .mast{padding:.3rem 0 1rem;background:#fff;color:#000;border-bottom:1px solid #777}
+  .mast h1{font-size:32pt;margin:.25em 0}
+  .mast a,.actions,nav,footer{display:none}
+  .table-wrap{overflow:visible}
+  table{min-width:0;font-size:9.6pt}
+  td,th{padding:.28rem .35rem}
+  thead{display:table-header-group}
+  h2,h3,h4{break-after:avoid}
+  tr,blockquote{break-inside:avoid}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<header class="mast"><div class="mast-inner">
+<a href="../index.html">← Back to the interactive site</a>
+<h1>AI Full Court</h1>
+<p class="dek">A practical guide to language models for basketball fans ages 12–15</p>
+</div></header>
+<main id="main">
+<nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#start-here">Start here</a></li>
+<li><a href="#llms-101">LLMs 101</a></li>
+<li><a href="#the-ai-lineup">The AI lineup</a></li>
+<li><a href="#six-ways-to-picture-the-ai-lineup">Six ways to picture the AI lineup</a></li>
+<li><a href="#compare-representative-tools">Compare representative tools</a></li>
+<li><a href="#what-these-tools-can-do">What these tools can do</a></li>
+<li><a href="#play-responsibly">Play responsibly</a></li>
+<li><a href="#common-myths">Common myths</a></li>
+<li><a href="#22-basketball-use-cases">22 basketball use cases</a></li>
+<li><a href="#write-a-better-prompt">Write a better prompt</a></li>
+<li><a href="#website-and-resource-materials">Website and resource materials</a></li>
+<li><a href="#searchable-terms-in-the-website">Searchable terms in the website</a></li>
+<li><a href="#final-checklist">Final checklist</a></li>
+<li><a href="#verify-before-publication">Verify before publication</a></li></ul></nav>
+<h2 id="start-here">Start here</h2>
+<p>AI Full Court is for basketball fans ages 12–15 who want to ask better questions, understand game information and build creative projects. A large language model (LLM) learns patterns from examples. It generates text by predicting the next token, a small piece of text, from its instructions and context. That is how it can explain a rebound or write a recap, and why a fluent answer can still invent a final score. Compare claims with a reliable source. Use an adult-approved, age-appropriate tool, keep personal information out, and ask a trusted adult for help with unsafe or upsetting material.</p>
+<p>Use this guide to learn how AI produces an answer, choose a tool for a basketball task and check the result before anyone else sees it. Try a fictional box score first. Calculate the points yourself, then see whether the tool gets the same answer.</p>
+<h2 id="llms-101">LLMs 101</h2>
+<p>Imagine finishing this sentence: “She took the shot and the ball hit the ___.” You might choose “rim.” A language model works with tokens, which can be words, parts of words or punctuation. It generates one token at a time using patterns learned during training and the instructions and material currently available in its context.</p>
+<p>Training uses examples to adjust the model. Fine-tuning is additional training for more specific behavior. The current prompt supplies context for the reply. A chatbot is the screen you use to exchange messages. The answer is its output. Some products can also work with audio, images or files, or use approved tools to search or calculate.</p>
+<p>Two apps may choose different models, instructions or web sources. The same app can answer differently when conversation history, the selected model, generation settings or a retrieved source changes. A polished tone can make an incorrect answer sound convincing. Ask where each real claim came from, open the source and compare the result with what it actually says.</p>
+<h2 id="the-ai-lineup">The AI lineup</h2>
+<p>The same AI model can play in more than one app. Learn the roles so you know what you are choosing, who handles what you type and which sources you can verify.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>What it means</th>
+<th>Basketball example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Company</td>
+<td>An organization that builds a model, runs an app or does both</td>
+<td>A company might build the scoreboard or run the arena. OpenAI builds GPT models and operates ChatGPT.</td>
+</tr>
+<tr class="even">
+<td>Model family</td>
+<td>A group of related trained models</td>
+<td>A team name identifies the lineup. GPT, Gemini, Claude and Llama are examples of model families.</td>
+</tr>
+<tr class="odd">
+<td>Specific model</td>
+<td>One particular trained release</td>
+<td>A player is one member of the lineup. GPT-4o and Llama 3.1 8B are examples of named releases. The available options in an app can change.</td>
+</tr>
+<tr class="even">
+<td>Platform or app</td>
+<td>The screen or service through which you use one or more models</td>
+<td>An arena gives you access to the action. ChatGPT is an app. The words Claude and Gemini can each name a family and an app.</td>
+</tr>
+<tr class="odd">
+<td>Feature</td>
+<td>One function available in the app</td>
+<td>Instant replay is one part of the arena experience. File upload, voice and web search are features when offered.</td>
+</tr>
+<tr class="even">
+<td>Wrapper or multi-model interface</td>
+<td>A single app that offers access to models from different places</td>
+<td>One sports channel can show games from different leagues. Poe is an example of an interface that hosts multiple bots and models.</td>
+</tr>
+<tr class="odd">
+<td>Orchestration</td>
+<td>Software that coordinates several models, sources or steps</td>
+<td>A coach plans who starts a play, who screens and who passes. An app can send a question to search, pass the results to a model and then format its summary.</td>
+</tr>
+<tr class="even">
+<td>Agent</td>
+<td>A system that can choose and carry out multiple steps with the tools and permissions it has</td>
+<td>It might plan a scouting summary, look up several public pages and combine them into a draft. Ask an adult before giving an app permissions or using a tool that can act on an account.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="how-the-ecosystem-is-organized">How the ecosystem is organized</h3>
+<ul>
+<li>Model makers develop trained software. Examples include OpenAI (GPT), Anthropic (Claude), Google (Gemini), Meta (Llama), Microsoft (Phi), Alibaba (Qwen), Mistral AI (Mistral) and DeepSeek (DeepSeek).</li>
+<li>General assistants such as ChatGPT, Gemini and Microsoft Copilot can draft a recap, rewrite an explanation or help organize a fictional box score. They require human review.</li>
+<li>Search assistants such as Perplexity help find source links. An AI browser, such as Perplexity’s Comet, can also work with pages or tabs under its browser permissions. For a real score, open the official league, event or school athletics page yourself.</li>
+<li>Source notebooks such as Gemini Notebook, formerly NotebookLM, work with materials you choose. A tutor such as Khanmigo can support a learning activity through a parent- or school-approved arrangement. Ask for a hint and then do the calculation. <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/">Google’s product update</a></li>
+<li>Multimodal tools can work with two or more forms of material, such as text, images and audio. An approved adult can try a teacher-drawn play diagram without player names. Compare the result with the drawing before using it.</li>
+<li>Builders such as Lovable turn a written brief into a prototype. Treat generated screens as drafts until you have tried the quiz, navigation, mobile layout and any privacy settings.</li>
+</ul>
+<p>Model family names and app names only tell part of the story. Some apps combine models, search engines, image generators or other services. Ask which provider receives your input, especially in an adult-led demonstration of a multi-model app.</p>
+<h3 id="open-weights-and-open-source">Open weights and open source</h3>
+<p>Weights are numbers adjusted during model training. An open-weight release makes those learned numbers available under published terms. A school IT team may be able to run a copy locally, depending on the hardware, software and license. The license can limit particular uses or redistribution. Local operation may reduce outside transfers when the whole setup works offline. Hardware, maintenance, security and opportunities for research or customization still matter. A school should check whether an interface sends data anywhere else and what it keeps in logs.</p>
+<p>The Open Source Initiative also requires freedoms to use, study, modify and share an open-source AI system and access to suitable information about training data, code and model parameters. Check the terms for the particular release. Downloadable weights alone do not establish full open-source status. <a href="https://opensource.org/ai/open-source-ai-definition">Open Source AI Definition</a></p>
+<h3 id="choose-a-tool-for-the-job">Choose a tool for the job</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th>If you want to…</th>
+<th>Start here</th>
+<th>Check before using the result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Write a caption or short recap</td>
+<td>A parent- or school-approved writing assistant</td>
+<td>Give it fictional notes and check every detail against the notes.</td>
+</tr>
+<tr class="even">
+<td>Check a current score or rule</td>
+<td>The official league, event or school athletics page. AI search can help you find it.</td>
+<td>Check the competition, season and date. Rules may differ across leagues.</td>
+</tr>
+<tr class="odd">
+<td>Ask about a source sheet</td>
+<td>A teacher-approved source notebook, or read the sheet yourself</td>
+<td>Open the cited passage and see whether it supports the answer.</td>
+</tr>
+<tr class="even">
+<td>Work out a shooting percentage</td>
+<td>Pencil and paper, a calculator or an approved tutor that offers hints</td>
+<td>Put makes over attempts. Recalculate independently before quoting the result.</td>
+</tr>
+<tr class="odd">
+<td>Make an original diagram or narrated explainer</td>
+<td>An approved image or voice tool</td>
+<td>Check arrows, labels and captions. Use original material and keep faces, voices and private details out.</td>
+</tr>
+<tr class="even">
+<td>Make a basketball vocabulary quiz</td>
+<td>An adult-approved app builder or a simple paper mockup</td>
+<td>Test the answer key, keyboard navigation, data collection and sharing settings.</td>
+</tr>
+<tr class="odd">
+<td>Ask about an injury or a private issue</td>
+<td>A trusted adult, coach, school nurse or another qualified person as appropriate</td>
+<td>Keep health details and private information out of the tool.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="six-ways-to-picture-the-ai-lineup">Six ways to picture the AI lineup</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th>Metaphor</th>
+<th>Classroom or court example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Car</td>
+<td>The company builds the engine. The model family is the engine line, the model is a version, the app is the dashboard, and features are controls you can use.</td>
+</tr>
+<tr class="even">
+<td>Basketball shoes</td>
+<td>A shoe company makes several lines and versions. A shop may sell more than one brand. Try on the version that suits a particular job.</td>
+</tr>
+<tr class="odd">
+<td>Training gym</td>
+<td>The coach uses drills to teach habits. A new drill in today's session provides context. The player still needs feedback when a habit produces a mistake.</td>
+</tr>
+<tr class="even">
+<td>Scoreboard</td>
+<td>The numbers come from a scoring process. The scoreboard is the display you see. It can show fouls and the shot clock as separate features.</td>
+</tr>
+<tr class="odd">
+<td>Broadcast desk</td>
+<td>A producer chooses sources and tools. A commentator summarizes and presents them. Opening the box score helps you trace where a figure came from.</td>
+</tr>
+<tr class="even">
+<td>Playbook</td>
+<td>A playbook family has different editions. A team's tablet is how players open one. Search and annotation are features of the tablet app.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="compare-representative-tools">Compare representative tools</h2>
+<p>Use the categories to compare the same job across tools. Example model names are illustrative releases rather than an account’s current menu. Read the dated verification notes before opening accounts or sharing this comparison.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th>Tool and category</th>
+<th>Company</th>
+<th>Family or model example</th>
+<th>How it uses models</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ChatGPT (General assistant)</td>
+<td>OpenAI</td>
+<td>GPT. GPT-4o, an example release.</td>
+<td>The company provides the app and model family.</td>
+</tr>
+<tr class="even">
+<td>Claude (General assistant)</td>
+<td>Anthropic</td>
+<td>Claude. Sonnet, an example model line.</td>
+<td>The family and first-party assistant share a name.</td>
+</tr>
+<tr class="odd">
+<td>Gemini (General assistant)</td>
+<td>Google</td>
+<td>Gemini. Flash, an example model line.</td>
+<td>The family and first-party assistant share a name.</td>
+</tr>
+<tr class="even">
+<td>Microsoft Copilot (General assistant)</td>
+<td>Microsoft</td>
+<td>Depends on the Copilot product. Varies by setup.</td>
+<td>The underlying models vary across Microsoft offerings.</td>
+</tr>
+<tr class="odd">
+<td>Perplexity (AI search)</td>
+<td>Perplexity</td>
+<td>Sonar and other model choices where offered. Varies by setup.</td>
+<td>The search app links retrieval with models. Options vary by plan.</td>
+</tr>
+<tr class="even">
+<td>Gemini Notebook (formerly NotebookLM) (Source notebook)</td>
+<td>Google</td>
+<td>Gemini-backed service. Varies by setup.</td>
+<td>A Google source app with Gemini models.</td>
+</tr>
+<tr class="odd">
+<td>Khanmigo (Learning tutor)</td>
+<td>Khan Academy</td>
+<td>Provider models can change. Varies by setup.</td>
+<td>An education app. Check the provider for the current model setup.</td>
+</tr>
+<tr class="even">
+<td>Poe (Multi-model interface)</td>
+<td>Quora</td>
+<td>Multiple model providers. Varies by setup.</td>
+<td>The app provides access to models and bots from multiple providers.</td>
+</tr>
+<tr class="odd">
+<td>Lovable (App builder)</td>
+<td>Lovable</td>
+<td>Builder models can change. Varies by setup.</td>
+<td>An app builder. Check the provider for its current model setup.</td>
+</tr>
+<tr class="even">
+<td>Llama in a school-managed app (Open-weight model)</td>
+<td>Meta develops the model family; the school chooses the app and host</td>
+<td>Llama. Llama 3.1 8B, an example release.</td>
+<td>Meta model family. The interface and hosting depend on the deployment.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="classroom-fit-access-and-cautions">Classroom fit, access and cautions</h3>
+<h4 id="chatgpt">ChatGPT</h4>
+<p><strong>Capabilities</strong> · Drafting, Images, Audio, Data</p>
+<p><strong>Try it</strong> · Turn a made-up box score into three short newspaper-style headlines.</p>
+<p><strong>Limitation</strong> · It can invent a crosstown rivalry or change a score from your notes.</p>
+<p><strong>Access and setup</strong> · Check free access. Adult approval. Easy.</p>
+<p><strong>Check</strong> · Use a pretend team name and compare every number with the original box score. <a href="https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview">Official product information</a></p>
+<h4 id="claude">Claude</h4>
+<p><strong>Capabilities</strong> · Drafting, Data</p>
+<p><strong>Try it</strong> · Help a teacher turn a public or fictional play-by-play into a short recap.</p>
+<p><strong>Limitation</strong> · A neat story may leave out an important possession.</p>
+<p><strong>Access and setup</strong> · Check free access. Adult approval. Easy.</p>
+<p><strong>Check</strong> · Treat this as an adult-led example. Check the provider's age rules before any account use. <a href="https://www.anthropic.com/claude">Official product information</a></p>
+<h4 id="gemini">Gemini</h4>
+<p><strong>Capabilities</strong> · Drafting, Images</p>
+<p><strong>Try it</strong> · With an approved account, ask what a hand-drawn diagram of a half court shows.</p>
+<p><strong>Limitation</strong> · It may mix up a pass arrow and a movement arrow.</p>
+<p><strong>Access and setup</strong> · Check free access. Adult approval. Easy.</p>
+<p><strong>Check</strong> · Use an original drawing without names or faces. Check the labels yourself. <a href="https://gemini.google.com/">Official product information</a></p>
+<h4 id="microsoft-copilot">Microsoft Copilot</h4>
+<p><strong>Capabilities</strong> · Drafting, Sources, Images</p>
+<p><strong>Try it</strong> · Draft a fictional game-day poster with a clear title and three key details.</p>
+<p><strong>Limitation</strong> · Personal and school versions can have different tools and settings.</p>
+<p><strong>Access and setup</strong> · Check free access. Adult approval. Easy.</p>
+<p><strong>Check</strong> · Keep player details out of the draft and use original graphics. <a href="https://www.microsoft.com/en-us/microsoft-copilot/for-individuals">Official product information</a></p>
+<h4 id="perplexity">Perplexity</h4>
+<p><strong>Capabilities</strong> · Sources, Drafting</p>
+<p><strong>Try it</strong> · Find the league's official page for a current game result and open it yourself.</p>
+<p><strong>Limitation</strong> · A real link can still point to the wrong match or fail to back up the answer.</p>
+<p><strong>Access and setup</strong> · Check free access. Adult approval. Easy.</p>
+<p><strong>Check</strong> · Check the exact league, date, teams and final score on the linked source. <a href="https://www.perplexity.ai/en-GB/hub/products/search">Official product information</a></p>
+<h4 id="gemini-notebook-formerly-notebooklm">Gemini Notebook (formerly NotebookLM)</h4>
+<p><strong>Capabilities</strong> · Sources, Drafting, Audio</p>
+<p><strong>Try it</strong> · Ask questions about a teacher-approved sheet that explains a fictional league's rules.</p>
+<p><strong>Limitation</strong> · An answer can miss a rule or rely on the wrong part of the material you added.</p>
+<p><strong>Access and setup</strong> · School access. School-managed option. Some setup.</p>
+<p><strong>Check</strong> · Add only material you have permission to share, and match each answer to the original sheet. <a href="https://workspace.google.com/products/gemini-notebook/">Official product information</a></p>
+<h4 id="khanmigo">Khanmigo</h4>
+<p><strong>Capabilities</strong> · Drafting</p>
+<p><strong>Try it</strong> · Ask for a hint: how do you turn 6 successful shots out of 10 attempts into a percentage?</p>
+<p><strong>Limitation</strong> · It can misunderstand the question. You still do the arithmetic.</p>
+<p><strong>Access and setup</strong> · School access. School-managed option. Easy.</p>
+<p><strong>Check</strong> · Use only if a parent or school has approved it. Work out the example yourself afterward. <a href="https://www.khanmigo.ai/">Official product information</a></p>
+<h4 id="poe">Poe</h4>
+<p><strong>Capabilities</strong> · Drafting</p>
+<p><strong>Try it</strong> · In an adult-led demo, give two assistants the same invented box score and compare their summaries.</p>
+<p><strong>Limitation</strong> · Bots can have different creators, instructions and model providers.</p>
+<p><strong>Access and setup</strong> · Check free access. Adult approval. Some setup.</p>
+<p><strong>Check</strong> · Check the selected bot and its data policy before use. Keep the example fictional. <a href="https://help.poe.com/hc/en-us/articles/19944206309524-Poe-FAQs">Official product information</a></p>
+<h4 id="lovable">Lovable</h4>
+<p><strong>Capabilities</strong> · Building</p>
+<p><strong>Try it</strong> · Have an approved adult help turn a written brief into a browser quiz on basketball vocabulary.</p>
+<p><strong>Limitation</strong> · A convincing preview can hide wrong quiz answers, broken links or access settings.</p>
+<p><strong>Access and setup</strong> · Check free access. Adult approval. Some setup.</p>
+<p><strong>Check</strong> · Use invented teams and test all buttons before sharing a prototype. <a href="https://lovable.dev/build">Official product information</a></p>
+<h4 id="llama-in-a-school-managed-app">Llama in a school-managed app</h4>
+<p><strong>Capabilities</strong> · Drafting</p>
+<p><strong>Try it</strong> · Have school IT demonstrate a draft recap from fictional game notes on an approved machine.</p>
+<p><strong>Limitation</strong> · Downloaded weights need hardware and software, and another host may handle data differently.</p>
+<p><strong>Access and setup</strong> · IT setup. Local setup. IT help.</p>
+<p><strong>Check</strong> · Ask school IT to review the license, hosting and logs. Keep input fictional, even in a demo. <a href="https://ai.meta.com/resources/models-and-libraries/llama-downloads/">Official product information</a></p>
+<p>One place to look beyond this shortlist is your school’s approved tool library. A stand-alone calculator, a paper chart, and a league’s official box score can also be the right tools for a question.</p>
+<h2 id="what-these-tools-can-do">What these tools can do</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th>Capability</th>
+<th>What it means</th>
+<th>What a fan might try</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Text generation</td>
+<td>Creates a first draft.</td>
+<td>Write a fictional game recap.</td>
+</tr>
+<tr class="even">
+<td>Rewriting</td>
+<td>Changes level, clarity or tone.</td>
+<td>Rewrite a rule explanation for a first-time fan.</td>
+</tr>
+<tr class="odd">
+<td>Summarization</td>
+<td>Shortens supplied text.</td>
+<td>Turn a short authorized rules excerpt into three bullets.</td>
+</tr>
+<tr class="even">
+<td>Research</td>
+<td>Finds and compares possible sources.</td>
+<td>Locate the official page for a game result.</td>
+</tr>
+<tr class="odd">
+<td>Deep research</td>
+<td>Works through a longer source-gathering task.</td>
+<td>Collect official sources on how rulebooks vary by competition.</td>
+</tr>
+<tr class="even">
+<td>Data analysis</td>
+<td>Examines numbers and tables.</td>
+<td>Calculate a percentage from fictional shot totals.</td>
+</tr>
+<tr class="odd">
+<td>Tutoring</td>
+<td>Explains ideas step by step and offers practice.</td>
+<td>Practice reading a box score.</td>
+</tr>
+<tr class="even">
+<td>Reasoning</td>
+<td>Works through options, clues or constraints.</td>
+<td>Compare two ways an invented score could add to 15 points.</td>
+</tr>
+<tr class="odd">
+<td>Brainstorming</td>
+<td>Suggests different ideas.</td>
+<td>Name an original fictional team.</td>
+</tr>
+<tr class="even">
+<td>Coding</td>
+<td>Drafts or explains computer instructions.</td>
+<td>Create a points-counter function.</td>
+</tr>
+<tr class="odd">
+<td>Vibe coding</td>
+<td>Builds an app from a description in everyday language.</td>
+<td>Prototype a basketball trivia site.</td>
+</tr>
+<tr class="even">
+<td>Image generation</td>
+<td>Creates an image from a request.</td>
+<td>Generate original artwork for an imaginary team.</td>
+</tr>
+<tr class="odd">
+<td>Image analysis</td>
+<td>Describes or interprets a provided picture.</td>
+<td>Label an original drawing of a court.</td>
+</tr>
+<tr class="even">
+<td>Audio</td>
+<td>Works with sounds, speech or transcripts.</td>
+<td>Practice reading fictional commentary aloud.</td>
+</tr>
+<tr class="odd">
+<td>Video</td>
+<td>Plans, describes or sometimes generates clips.</td>
+<td>Write a storyboard for an animation.</td>
+</tr>
+<tr class="even">
+<td>Custom bots</td>
+<td>Reuse a set of instructions for repeated tasks.</td>
+<td>Set up a small practice assistant for basketball terms.</td>
+</tr>
+<tr class="odd">
+<td>Multilingual support</td>
+<td>Explains or translates across languages.</td>
+<td>Draft a bilingual fan glossary and have a fluent speaker review it.</td>
+</tr>
+<tr class="even">
+<td>File handling</td>
+<td>Reads a supported document or table.</td>
+<td>Identify columns in a fictional box-score CSV.</td>
+</tr>
+<tr class="odd">
+<td>Agentic tasks</td>
+<td>Coordinates several steps with permitted tools.</td>
+<td>Collect public rulebook links for a human to review.</td>
+</tr>
+<tr class="even">
+<td>Browser use</td>
+<td>Works with information on permitted web pages.</td>
+<td>Find an official league rules page.</td>
+</tr>
+<tr class="odd">
+<td>Personalization</td>
+<td>Adjusts an answer to a stated need.</td>
+<td>Ask for simpler vocabulary without sharing personal information.</td>
+</tr>
+<tr class="even">
+<td>Accessibility support</td>
+<td>Produces an alternative format or clearer wording.</td>
+<td>Draft alt text for a team poster you draw.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tools vary in price, privacy, speed and accuracy. Try a small task with a checkable answer before using a tool for a bigger project.</p>
+<h2 id="play-responsibly">Play responsibly</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th>Risk</th>
+<th>Example</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Made-up claims and overconfident answers</td>
+<td>An AI recap invents a late basket and gives a confident score.</td>
+<td>Check an official box score or the fictional inputs before sharing.</td>
+</tr>
+<tr class="even">
+<td>Outdated information</td>
+<td>It explains last season's rule despite a new rulebook.</td>
+<td>Open the official rulebook and read its edition and publication date.</td>
+</tr>
+<tr class="odd">
+<td>Fake or incorrect citations</td>
+<td>A link exists, but it leads to a different game or a different season.</td>
+<td>Open the link and check that it actually supports the claim.</td>
+</tr>
+<tr class="even">
+<td>Bias</td>
+<td>A highlight roundup ignores girls' leagues or smaller teams.</td>
+<td>Choose a broader set of sources and review whose play is included.</td>
+</tr>
+<tr class="odd">
+<td>Privacy</td>
+<td>A local-team photo reveals faces, uniform names and location.</td>
+<td>Keep names, faces, school, location, account details and schedules out. Use fictional examples.</td>
+</tr>
+<tr class="even">
+<td>Age and access limits</td>
+<td>A friend suggests signing up with a false birth date.</td>
+<td>Ask a parent, guardian or teacher which age-appropriate tool you can use and follow its rules.</td>
+</tr>
+<tr class="odd">
+<td>Injury and exercise advice</td>
+<td>A bot suggests playing through knee pain after guessing what caused it.</td>
+<td>Ask a trusted adult for help and get guidance from an appropriate qualified professional.</td>
+</tr>
+<tr class="even">
+<td>Gambling</td>
+<td>A prediction tool starts recommending cash bets.</td>
+<td>Leave the site and tell a trusted adult. Use fictional numbers for stats practice.</td>
+</tr>
+<tr class="odd">
+<td>Copyright and impersonation</td>
+<td>A fake highlight uses a broadcaster's audio and a player's copied voice.</td>
+<td>Use original media or permission-cleared sources and label invented content.</td>
+</tr>
+<tr class="even">
+<td>Overreliance</td>
+<td>You paste a stats answer without working through the math.</td>
+<td>Calculate it yourself and ask AI to spot differences after you have tried.</td>
+</tr>
+<tr class="odd">
+<td>Schoolwork and disclosure</td>
+<td>An AI recap is submitted as the student's own work despite class rules.</td>
+<td>Follow assignment rules, credit permitted AI use and write your own final work.</td>
+</tr>
+<tr class="even">
+<td>Harassment and harmful output</td>
+<td>An AI-generated meme insults a student or invents a rumor.</td>
+<td>Stop sharing it and talk with a trusted adult. Use fictional names and respectful examples.</td>
+</tr>
+<tr class="odd">
+<td>Unequal access</td>
+<td>A group project assumes everyone has an account and a paid tool.</td>
+<td>Use a pair activity or a paper alternative that meets the same goal.</td>
+</tr>
+<tr class="even">
+<td>Automatic actions</td>
+<td>An assistant offers to share a draft with your contacts.</td>
+<td>Keep it in a draft and ask a trusted adult before connecting accounts or posting.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="common-myths">Common myths</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th>Myth</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AI knows everything.</td>
+<td>An AI tool can miss the latest score or a local league rule. Check the official source.</td>
+</tr>
+<tr class="even">
+<td>AI is always objective.</td>
+<td>Data and instructions influence which leagues, players and stories it highlights.</td>
+</tr>
+<tr class="odd">
+<td>Confidence proves accuracy.</td>
+<td>A confident recap can still give the wrong score. Verify the numbers.</td>
+</tr>
+<tr class="even">
+<td>All AI tools are the same.</td>
+<td>A spreadsheet tool, a text assistant and a source search tool are suited to different tasks.</td>
+</tr>
+<tr class="odd">
+<td>ChatGPT is all AI.</td>
+<td>ChatGPT is one app in a much larger ecosystem.</td>
+</tr>
+<tr class="even">
+<td>AI will do everyone's job.</td>
+<td>AI can help draft or organize information. People still make decisions, coach, report and check the facts.</td>
+</tr>
+<tr class="odd">
+<td>Only coders can use it.</td>
+<td>You can start with a plain question and one fictional score.</td>
+</tr>
+<tr class="even">
+<td>Using AI is always cheating.</td>
+<td>Class rules define allowed help. Ask your teacher and disclose permitted use.</td>
+</tr>
+<tr class="odd">
+<td>AI always understands me.</td>
+<td>Tell it which team, time period and outcome you mean.</td>
+</tr>
+<tr class="even">
+<td>AI search works exactly like a list of links.</td>
+<td>It can blend several pages into one answer. Open the sources and check the claims.</td>
+</tr>
+<tr class="odd">
+<td>Open weights guarantee safety.</td>
+<td>Safety depends on how the model is used, where it runs, and what information enters it.</td>
+</tr>
+<tr class="even">
+<td>A longer answer is a better answer.</td>
+<td>A clear answer with verified facts is better than extra detail you cannot check.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="22-basketball-use-cases">22 basketball use cases</h2>
+<p>Choose a task and work through the check after seeing a draft. All game results supplied in the examples are fictional.</p>
+<h3 id="1-read-a-fictional-box-score">1. Read a fictional box score</h3>
+<p><strong>Tool type</strong> · Drafting assistant</p>
+<blockquote>
+<p>In a fictional game, Sam made 4 two-pointers, 2 three-pointers and 3 free throws. Show how to calculate Sam’s points.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A calculation and plain-language explanation.</p>
+<p><strong>What to check</strong> · Recalculate 8 + 6 + 3 = 17.</p>
+<h3 id="2-catch-an-arithmetic-mistake">2. Catch an arithmetic mistake</h3>
+<p><strong>Tool type</strong> · Spreadsheet assistant</p>
+<blockquote>
+<p>A fictional team says its quarters were 12, 19, 14 and 16 points and its total was 63. Check the arithmetic and show the calculation.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A corrected total.</p>
+<p><strong>What to check</strong> · Add the four numbers yourself. They total 61.</p>
+<h3 id="3-calculate-shooting-percentage">3. Calculate shooting percentage</h3>
+<p><strong>Tool type</strong> · Spreadsheet assistant</p>
+<blockquote>
+<p>One fictional player made 6 of 15 shots. Explain the shooting percentage in three steps using this example.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A fraction, division and percentage.</p>
+<p><strong>What to check</strong> · The answer should be 40%. Attempts are the denominator.</p>
+<h3 id="4-choose-a-chart">4. Choose a chart</h3>
+<p><strong>Tool type</strong> · Data or drafting assistant</p>
+<blockquote>
+<p>Suggest a chart for fictional quarter totals of 8, 17, 11 and 15. Give the title, axis labels and one observation.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A plan for a four-bar chart.</p>
+<p><strong>What to check</strong> · Label the quarters and start the bar axis at zero.</p>
+<h3 id="5-explain-a-rebound">5. Explain a rebound</h3>
+<p><strong>Tool type</strong> · Drafting assistant</p>
+<blockquote>
+<p>Explain offensive and defensive rebounds for a new fan. Use two made-up possessions and a one-question check.</p>
+</blockquote>
+<p><strong>Expected output</strong> · Two examples and a short quiz.</p>
+<p><strong>What to check</strong> · Check which team shot the ball and which team recovered it.</p>
+<h3 id="6-read-a-court-diagram">6. Read a court diagram</h3>
+<p><strong>Tool type</strong> · Multimodal assistant</p>
+<blockquote>
+<p>Describe the labeled areas in my original court sketch. If you do not recognize a label, say what is unclear.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A list of labels and uncertainties.</p>
+<p><strong>What to check</strong> · Compare each label to the drawing. Use a sketch without names or photos.</p>
+<h3 id="7-check-a-league-rule">7. Check a league rule</h3>
+<p><strong>Tool type</strong> · Source-linked search</p>
+<blockquote>
+<p>Find a current official rulebook that explains the shot clock. Give the league, season or edition, link and rule number.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A rulebook lead and a short explanation.</p>
+<p><strong>What to check</strong> · Open the current official rulebook, then check its league and rule number.</p>
+<h3 id="8-compare-rulebooks">8. Compare rulebooks</h3>
+<p><strong>Tool type</strong> · Source-grounded assistant</p>
+<blockquote>
+<p>Using only the two rulebook excerpts I supply, compare the listed game lengths. Give an edition and a rule reference for each.</p>
+</blockquote>
+<p><strong>Expected output</strong> · Two comparable rows based on the supplied text.</p>
+<p><strong>What to check</strong> · Check both excerpts and keep the competitions separate.</p>
+<h3 id="9-explain-a-term-in-two-languages">9. Explain a term in two languages</h3>
+<p><strong>Tool type</strong> · Translation assistant</p>
+<blockquote>
+<p>Explain 'assist' in clear English and Spanish. Use a fictional pass-and-score example and flag wording that might vary by region.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A two-language definition and example.</p>
+<p><strong>What to check</strong> · Ask a fluent speaker or consult a trusted glossary.</p>
+<h3 id="10-practice-a-rules-quiz">10. Practice a rules quiz</h3>
+<p><strong>Tool type</strong> · Drafting assistant</p>
+<blockquote>
+<p>Use only this short rules excerpt to create three multiple-choice questions. Give one supported answer per question and a separate key.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A short quiz and an evidence-based key.</p>
+<p><strong>What to check</strong> · Read the rule aloud and rule out any second plausible answer.</p>
+<h3 id="11-tell-a-close-game-story">11. Tell a close game story</h3>
+<p><strong>Tool type</strong> · Drafting assistant</p>
+<blockquote>
+<p>Write a 70-word recap of this fictional game: Harbor Owls beat Ridge Comets 51–50 and scored on their last possession. Use only those facts.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A short fictional recap.</p>
+<p><strong>What to check</strong> · Remove any invented player or play details.</p>
+<h3 id="12-check-a-viral-claim">12. Check a viral claim</h3>
+<p><strong>Tool type</strong> · Source-linked search</p>
+<blockquote>
+<p>Suggest a three-step way to check a screenshot claiming a record scoring night. Prioritize league records, date, opponent and official box score.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A verification plan.</p>
+<p><strong>What to check</strong> · Find the official source yourself. Avoid sharing account names or faces.</p>
+<h3 id="13-compare-headlines">13. Compare headlines</h3>
+<p><strong>Tool type</strong> · Drafting assistant</p>
+<blockquote>
+<p>Write a neutral and an exaggerated headline for the same invented 40–39 game, then label the words that change the tone.</p>
+</blockquote>
+<p><strong>Expected output</strong> · Two headlines and a comparison.</p>
+<p><strong>What to check</strong> · Make sure both use the same result and label fiction.</p>
+<h3 id="14-summarize-a-public-excerpt">14. Summarize a public excerpt</h3>
+<p><strong>Tool type</strong> · Source-grounded assistant</p>
+<blockquote>
+<p>Summarize my short, permission-cleared game-report excerpt in three bullets. Preserve the result and label any detail the excerpt leaves unclear.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A compact summary with uncertainty marked.</p>
+<p><strong>What to check</strong> · Compare each bullet with the original and preserve attribution.</p>
+<h3 id="15-storyboard-a-highlights-video">15. Storyboard a highlights video</h3>
+<p><strong>Tool type</strong> · Drafting assistant</p>
+<blockquote>
+<p>Plan four storyboard panels for a 30-second animation about an invented buzzer-beater. Include captions and original visuals.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A panel list and caption draft.</p>
+<p><strong>What to check</strong> · Keep the fictional label and avoid real broadcast footage or logos.</p>
+<h3 id="16-create-an-original-team-identity">16. Create an original team identity</h3>
+<p><strong>Tool type</strong> · Image generator or drafting assistant</p>
+<blockquote>
+<p>Suggest three original names and a high-contrast emblem concept for an imaginary neighborhood team. Use geometric shapes without copying league logos.</p>
+</blockquote>
+<p><strong>Expected output</strong> · Three original concepts.</p>
+<p><strong>What to check</strong> · Review for similarity to existing logos and for color contrast.</p>
+<h3 id="17-make-a-glossary-flashcard">17. Make a glossary flashcard</h3>
+<p><strong>Tool type</strong> · Drafting assistant</p>
+<blockquote>
+<p>Make a two-sided flashcard for 'turnover' with a fictional example and a non-example. Write for someone watching their first game.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A term card with examples.</p>
+<p><strong>What to check</strong> · Verify the examples against an appropriate rules source.</p>
+<h3 id="18-write-accessible-captions">18. Write accessible captions</h3>
+<p><strong>Tool type</strong> · Drafting assistant</p>
+<blockquote>
+<p>Write one plain-language caption and alt text for my original drawing of a player passing from the wing to a teammate at the top.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A short visible caption and separate image description.</p>
+<p><strong>What to check</strong> · Describe the action the picture shows without guessing identities.</p>
+<h3 id="19-build-a-score-calculator">19. Build a score calculator</h3>
+<p><strong>Tool type</strong> · App builder</p>
+<blockquote>
+<p>Prototype a calculator for two-point baskets, three-point baskets and free throws. Use fictional test data and reject negative counts.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A small working calculator with input validation.</p>
+<p><strong>What to check</strong> · Test 0, 1, and 4/2/3 baskets. The last input should give 17 points.</p>
+<h3 id="20-rehearse-a-commentary-intro">20. Rehearse a commentary intro</h3>
+<p><strong>Tool type</strong> · Drafting or voice assistant</p>
+<blockquote>
+<p>Draft a 15-second commentary intro for the fictional Harbor Owls and Ridge Comets. Include both team names and no player names.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A short script to read aloud.</p>
+<p><strong>What to check</strong> · Time it yourself and confirm invented names are clearly introduced.</p>
+<h3 id="21-ask-for-feedback-on-a-draft">21. Ask for feedback on a draft</h3>
+<p><strong>Tool type</strong> · Drafting assistant</p>
+<blockquote>
+<p>Read my original fictional matchup preview. Identify one clear sentence, one confusing phrase and one question I can use to revise.</p>
+</blockquote>
+<p><strong>Expected output</strong> · Three pieces of feedback.</p>
+<p><strong>What to check</strong> · Make your own revision and remove personal details before sharing.</p>
+<h3 id="22-plan-a-fan-trivia-game">22. Plan a fan trivia game</h3>
+<p><strong>Tool type</strong> · Drafting assistant</p>
+<blockquote>
+<p>Plan three trivia rounds for a fictional basketball league. Use only the five facts I supply, give the answer key and mark any incomplete round.</p>
+</blockquote>
+<p><strong>Expected output</strong> · A playable trivia plan and key.</p>
+<p><strong>What to check</strong> · Verify every answer against the supplied facts.</p>
+<h2 id="write-a-better-prompt">Write a better prompt</h2>
+<p><strong>Role + Task + Context + Audience + Format + Constraints + Quality Criteria</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th>Prompt part</th>
+<th>What to specify</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Role</td>
+<td>The point of view to use.</td>
+<td>Act as a sports math tutor.</td>
+</tr>
+<tr class="even">
+<td>Task</td>
+<td>The job you want done.</td>
+<td>Explain how you calculate a shooting percentage.</td>
+</tr>
+<tr class="odd">
+<td>Context</td>
+<td>The facts and materials available.</td>
+<td>The fictional tally is 8 makes from 20 attempts.</td>
+</tr>
+<tr class="even">
+<td>Audience</td>
+<td>Who will use the result.</td>
+<td>Write for a 13-year-old fan new to box scores.</td>
+</tr>
+<tr class="odd">
+<td>Format</td>
+<td>What the result should look like.</td>
+<td>Use three steps and one line for the answer.</td>
+</tr>
+<tr class="even">
+<td>Constraints</td>
+<td>Limits you want the tool to follow.</td>
+<td>Only use the numbers I gave you.</td>
+</tr>
+<tr class="odd">
+<td>Quality criteria</td>
+<td>What makes the answer usable.</td>
+<td>Show makes divided by attempts. Check the arithmetic.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Give an example of the answer style you want, or ask the tool to pose one question if a key fact is missing. For revisions, state what should change and what to keep. Open cited sources and recalculate important numbers yourself.</p>
+<h3 id="twelve-reusable-prompts">Twelve reusable prompts</h3>
+<p>Replace items in square brackets with your task or fictional details. The original activity in the website also lets you build a practice prompt.</p>
+<h4 id="1-explain-a-rule">1. Explain a rule</h4>
+<blockquote>
+<p>Explain [goal] in plain English for a new basketball fan. Use one fictional possession and end with a one-question check. Flag any rule variation by league.</p>
+</blockquote>
+<h4 id="2-create-rulebook-questions">2. Create rulebook questions</h4>
+<blockquote>
+<p>Use only the authorized rulebook excerpt I provide. Write three questions and a separate answer key. Give an exact rule reference for each answer.</p>
+</blockquote>
+<h4 id="3-compare-sources">3. Compare sources</h4>
+<blockquote>
+<p>Compare the two official excerpts I provide. List the author or organization, the date or edition, and the sentence that supports each claim. Mark claims the excerpts cannot verify.</p>
+</blockquote>
+<h4 id="4-find-an-official-box-score">4. Find an official box score</h4>
+<blockquote>
+<p>Help verify [goal]. List the official league or event source, the date, the two teams, and the figures to check. Present search leads and mark any missing evidence.</p>
+</blockquote>
+<h4 id="5-calculate-stats">5. Calculate stats</h4>
+<blockquote>
+<p>Work from the fictional totals I give you. Show the formula, substitute the numbers and write the answer with units. Round only the final number.</p>
+</blockquote>
+<h4 id="6-turn-numbers-into-a-chart">6. Turn numbers into a chart</h4>
+<blockquote>
+<p>Recommend a chart for the fictional figures I provide. Explain the chart type, title, axis labels and one comparison supported by the figures.</p>
+</blockquote>
+<h4 id="7-write-a-fictional-recap">7. Write a fictional recap</h4>
+<blockquote>
+<p>Write a 70-word recap for [team] using only the invented score and events I supply. Label it Fictional and leave uncertain details out.</p>
+</blockquote>
+<h4 id="8-spot-an-exaggerated-headline">8. Spot an exaggerated headline</h4>
+<blockquote>
+<p>Compare these original headlines about a fictional game. Underline words that imply certainty or drama and draft a neutral alternative with the same verified facts.</p>
+</blockquote>
+<h4 id="9-describe-an-illustration">9. Describe an illustration</h4>
+<blockquote>
+<p>Write concise alt text for my original basketball diagram. Name the action and relevant locations. Flag details too blurry to identify.</p>
+</blockquote>
+<h4 id="10-develop-an-original-logo-brief">10. Develop an original logo brief</h4>
+<blockquote>
+<p>Sketch a written design brief for the fictional team [team]. Use two high-contrast colors and original shapes. Keep all real-team logos, player likenesses and slogans out.</p>
+</blockquote>
+<h4 id="11-practice-a-commentary-script">11. Practice a commentary script</h4>
+<blockquote>
+<p>Draft a short commentary script for an invented game that takes [minutes] minutes to read aloud. Use the facts I provide and give me two places to pause.</p>
+</blockquote>
+<h4 id="12-review-a-creative-draft">12. Review a creative draft</h4>
+<blockquote>
+<p>Give feedback on my draft using [goal] as the standard. Quote one strong phrase, identify one spot I could clarify, and ask a revision question.</p>
+</blockquote>
+<h2 id="website-and-resource-materials">Website and resource materials</h2>
+<p>Start on the homepage, play the next-token game, and try the basics and knowledge quiz. The comparison and Tool Finder match tools to goals. The prompt library lets readers edit and copy examples, and the searchable glossary and checklist are references they can use on their own.</p>
+<ul>
+<li><a href="../index.html">Open the website</a></li>
+<li><a href="resource-drafts.html">Read the PDF guide draft, infographic draft and 14-slide presentation outline</a></li>
+<li><a href="Lovable-Build-Prompt.txt">Open the Lovable build prompt and design brief</a></li>
+</ul>
+<h2 id="searchable-terms-in-the-website">Searchable terms in the website</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+<th>Basketball example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Large language model (LLM)</td>
+<td>A model trained on many examples to process and generate language.</td>
+<td>Drafts an explanation of a rebound.</td>
+</tr>
+<tr class="even">
+<td>Generative AI</td>
+<td>AI that produces material such as text, images or audio from a request.</td>
+<td>Drafts a chant for a fictional team.</td>
+</tr>
+<tr class="odd">
+<td>Chatbot</td>
+<td>An interface that responds to messages in a conversation.</td>
+<td>A chat window where you ask how a box score works.</td>
+</tr>
+<tr class="even">
+<td>Prompt</td>
+<td>The instructions, questions or material you give an AI tool.</td>
+<td>Explain a rebound in two sentences for a new fan.</td>
+</tr>
+<tr class="odd">
+<td>Output</td>
+<td>The content the tool creates in response to an input.</td>
+<td>Two sentences describing a rebound.</td>
+</tr>
+<tr class="even">
+<td>Token</td>
+<td>A small piece of input or output, such as part of a word or punctuation.</td>
+<td>A model may split a basketball word into multiple pieces.</td>
+</tr>
+<tr class="odd">
+<td>Training</td>
+<td>Using many examples to adjust how a model responds.</td>
+<td>A model picks up patterns connecting scores to sports recaps.</td>
+</tr>
+<tr class="even">
+<td>Fine-tuning</td>
+<td>Additional training that adjusts a model for particular tasks or behaviors.</td>
+<td>Teach a model to produce a particular table format with a set of examples.</td>
+</tr>
+<tr class="odd">
+<td>Context</td>
+<td>The instructions and material available to a model for its current response.</td>
+<td>Give the fictional score and team names before asking for a recap.</td>
+</tr>
+<tr class="even">
+<td>Company</td>
+<td>An organization that builds models, runs AI products or does both.</td>
+<td>A game studio can build an engine and sell an app.</td>
+</tr>
+<tr class="odd">
+<td>Model family</td>
+<td>A named group of related models.</td>
+<td>Think of related versions of a playbook.</td>
+</tr>
+<tr class="even">
+<td>Model</td>
+<td>A trained system that produces or helps produce an answer.</td>
+<td>Two models can explain the same rule differently.</td>
+</tr>
+<tr class="odd">
+<td>Platform</td>
+<td>A service that houses tools, accounts, settings or models.</td>
+<td>A site that lets you choose different assistants.</td>
+</tr>
+<tr class="even">
+<td>App</td>
+<td>The website or application through which a person uses a service.</td>
+<td>The page where you type a question about assists.</td>
+</tr>
+<tr class="odd">
+<td>Feature</td>
+<td>A particular function offered inside a product.</td>
+<td>File upload, voice or web search.</td>
+</tr>
+<tr class="even">
+<td>AI assistant</td>
+<td>A tool that helps a user complete tasks through a conversation or workflow.</td>
+<td>Helps organize ideas for a fictional team poster.</td>
+</tr>
+<tr class="odd">
+<td>AI browser</td>
+<td>A web browser with AI features that can work with permitted web pages.</td>
+<td>Summarizes a public rules page you have open.</td>
+</tr>
+<tr class="even">
+<td>Wrapper</td>
+<td>An interface that packages another provider's model into a distinct product.</td>
+<td>A headline maker may call a model built by another company.</td>
+</tr>
+<tr class="odd">
+<td>Orchestration</td>
+<td>Coordinating several models, tools or steps for one job.</td>
+<td>Search a rulebook, extract the relevant sentence and format a reference card.</td>
+</tr>
+<tr class="even">
+<td>Multimodal AI</td>
+<td>AI that works with more than one kind of information, such as text, images or audio.</td>
+<td>Describes an unlabeled, fictional court diagram.</td>
+</tr>
+<tr class="odd">
+<td>Reasoning</td>
+<td>Working through steps, comparing evidence or following constraints.</td>
+<td>Checks whether points from free throws and baskets add to a total.</td>
+</tr>
+<tr class="even">
+<td>Deep research</td>
+<td>A feature that spends longer finding and summarizing multiple sources.</td>
+<td>Collects rulebook links for comparing leagues.</td>
+</tr>
+<tr class="odd">
+<td>AI agent</td>
+<td>A system that plans steps and uses permitted tools to complete a task.</td>
+<td>Drafts a research checklist and gathers public sources for review.</td>
+</tr>
+<tr class="even">
+<td>Custom bot</td>
+<td>An assistant configured with reusable instructions or reference material.</td>
+<td>A fictional stats tutor that always asks for your calculation before giving feedback.</td>
+</tr>
+<tr class="odd">
+<td>Hallucination</td>
+<td>An unsupported or invented detail presented as if it were true.</td>
+<td>A recap gives a player 30 points when the box score says 18.</td>
+</tr>
+<tr class="even">
+<td>Grounding</td>
+<td>Connecting a response to material that can be checked.</td>
+<td>Point to the rulebook passage used for each answer.</td>
+</tr>
+<tr class="odd">
+<td>Open weights</td>
+<td>Learned model settings that are available under a license.</td>
+<td>A school IT club might run a permitted model on its own computer.</td>
+</tr>
+<tr class="even">
+<td>Source citation</td>
+<td>Information that helps a reader find the source behind a claim.</td>
+<td>A league rulebook link and rule number that you can open.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="final-checklist">Final checklist</h2>
+<ul>
+<li>I have approval from a parent, guardian or teacher to use this age-appropriate tool.</li>
+<li>My prompt is about a clear basketball or learning question.</li>
+<li>I kept names, photos, location, schedules, contact details and private school information out.</li>
+<li>I labeled invented teams, stats and game events as fictional.</li>
+<li>I recalculated numbers and checked rules, quotes and claims against sources I opened myself.</li>
+<li>I used original or permission-cleared material and followed school disclosure rules.</li>
+<li>I have a person check important decisions. Injury advice, unsafe claims and betting prompts go to a trusted adult.</li>
+</ul>
+<h2 id="verify-before-publication">Verify before publication</h2>
+<p><strong>Prepared 11 December 2026.</strong> Product names and example releases identify representative tools, not a promise about which features any account can use. Before sharing or presenting the guide, open each official product page and recheck model availability, prices, region, account settings, age eligibility and school approval. The access labels are suggested checks. They do not guarantee free use, school licensing or a permitted age. Use the activities in this guide without opening any third-party account. Never upload phone numbers, real school schedules, addresses, private team chat, identifiable photos or player health information. Ask an adult about any link, signup or sharing decision.</p>
+
+</main>
+<footer><div class="footer-inner actions">
+<a href="../index.html">Interactive site</a>
+<a href="resource-drafts.html">Resource drafts</a>
+<a href="Lovable-Build-Prompt.txt">Lovable build prompt</a>
+</div></footer>
+</body>
+</html>

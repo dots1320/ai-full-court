@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>AI Full Court Resource Drafts</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      word-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root { color-scheme: light; --paper: #fbf7ef; --panel: #fffdfa; --ink: #24201d; --muted: #5f534b; --court: #a13b19; --line: #e1d4c8; }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); scroll-padding-top: 1rem; }
+    body { color: var(--ink); font: 1.04rem/1.66 system-ui, sans-serif; max-width: 57rem; margin: auto; padding: clamp(1.1rem, 4vw, 4rem); }
+    h1, h2, h3, h4 { font-family: Georgia, serif; line-height: 1.16; color: var(--ink); }
+    h1 { font-size: clamp(2.25rem, 7vw, 4rem); margin: .4rem 0 1.5rem; }
+    h2 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); border-bottom: 2px solid var(--line); padding-bottom: .45rem; margin-top: 3rem; }
+    h3 { font-size: 1.35rem; margin-top: 1.75rem; }
+    p, li { max-width: 77ch; }
+    ul, ol { padding-left: 1.35rem; }
+    a { color: var(--court); text-underline-offset: 0.16em; }
+    a:focus-visible { outline: 2px solid var(--court); outline-offset: 3px; }
+    table { border-collapse: collapse; width: 100%; margin: 1.35rem 0; background: var(--panel); overflow-wrap: anywhere; }
+    th, td { border: 1px solid var(--line); padding: .65rem .8rem; text-align: left; vertical-align: top; }
+    th { background: #f2e7d9; }
+    tr:nth-child(even) { background: #fdf8f2; }
+    .resource-nav { padding-block: .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; font-size: .94rem; }
+    .resource-nav a { padding-block: .35rem; }
+    @media (max-width: 36rem) { th, td { padding: .4rem; font-size: .91rem; } }
+    @media print { html, table { background: white; } body { padding: 0; font-size: 10pt; } .resource-nav { display: none; } h2, h3 { break-after: avoid; } tr { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<nav aria-label="Resources" class="resource-nav">
+<a href="../index.html">Back to AI Full Court</a>
+<a href="#pdf-guide-draft">Guide</a>
+<a href="#infographic-content-draft">Infographic draft</a>
+<a href="#presentation-outline-draft">Slide outline</a>
+<a href="#website-copy">Website copy</a>
+</nav>
+<h1 id="ai-full-court--resource-drafts">AI Full Court — Resource Drafts</h1>
+<p>For basketball fans ages 12–15. Sample teams, game scores and statistics are fictional unless a source is named.</p>
+<h2 id="pdf-guide-draft">PDF guide draft</h2>
+<h3 id="ai-full-court--a-basketball-fans-guide-to-language-models">AI Full Court — A basketball fan’s guide to language models</h3>
+<p><strong>Start here.</strong> If someone says “She took the shot and the ball hit the…,” you can probably guess “rim” or “backboard.” You use the words you already heard and what you know about basketball. A large language model, or LLM, uses patterns it learned during training to predict a likely next piece of text. It can use those patterns to draft a recap, ask a quiz question or explain what an assist is.</p>
+<p><strong>How a reply comes together.</strong> An LLM breaks text into pieces called tokens. A token can be a word, part of a word or punctuation. The model uses the prompt and other information it receives as context. It predicts possible next tokens, picks one, then repeats. For “The Falcons beat the…,” the model might choose a team name that sounds right even if it has no game report. A smooth sentence can contain an invented fact. Check claims that matter.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Key term</th>
+<th>Basketball example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Model</td>
+<td>The trained system that generates possible text.</td>
+</tr>
+<tr class="even">
+<td>App</td>
+<td>The website or program you use to send a question.</td>
+</tr>
+<tr class="odd">
+<td>Prompt</td>
+<td>What you ask, plus details like which league or which game.</td>
+</tr>
+<tr class="even">
+<td>Context</td>
+<td>The prompt and material available for that reply, such as a short fictional box score.</td>
+</tr>
+<tr class="odd">
+<td>Output</td>
+<td>The reply, such as three questions or a draft game recap.</td>
+</tr>
+<tr class="even">
+<td>Hallucination</td>
+<td>A made-up or unsupported answer, such as a quote nobody said.</td>
+</tr>
+<tr class="odd">
+<td>Multimodal</td>
+<td>Able to work with several types of material, such as text and a court diagram.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="match-the-tool-to-the-task">Match the tool to the task</h3>
+<table>
+<thead>
+<tr class="header">
+<th>When you want to…</th>
+<th>Try…</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Draft a recap or understand a term</td>
+<td>An adult-approved text assistant</td>
+<td>Check basketball terms, names and every number before sharing.</td>
+</tr>
+<tr class="even">
+<td>Verify a real final score or rule</td>
+<td>The official league scoreboard or rulebook</td>
+<td>Confirm the league, teams, date and season. Open the actual source.</td>
+</tr>
+<tr class="odd">
+<td>Add up points or compare shooting numbers</td>
+<td>A calculator or spreadsheet</td>
+<td>Recalculate a sample. Check zero attempts before dividing.</td>
+</tr>
+<tr class="even">
+<td>Plan artwork for an imaginary team</td>
+<td>A drawing tool or an adult-approved image tool</td>
+<td>Use original material or material you have permission to share.</td>
+</tr>
+<tr class="odd">
+<td>Add a simple quiz to a fan page</td>
+<td>A local coding template or adult-approved site builder</td>
+<td>Try each answer, restart the quiz and test it on a phone.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="try-a-small-task">Try a small task</h3>
+<p>Give an adult-approved text assistant this fictional score: “Owls 48, Foxes 44. The Owls scored 12 points in the first quarter and 16 in the second.” Ask it for a two-sentence recap for a new fan. Tell it to use only these details. Compare every number in the reply with your note. If it adds a player name, a game location or a buzzer-beater, ask it to remove the invented detail.</p>
+<p>To sharpen a prompt, describe the <strong>task</strong>, <strong>audience</strong>, <strong>material</strong>, <strong>format</strong> and <strong>limits</strong>. For example: “Explain an assist to a first-time basketball viewer. Use two sentences and one imaginary play. If rules can vary, say so.” If the first reply uses a confusing word, name that word and ask for one simpler example.</p>
+<h3 id="play-responsibly">Play responsibly</h3>
+<p>Use an AI tool only with permission and under its age rules. Keep your full name, face, contact details, team roster and practice location out of AI prompts. Use invented examples or public information. Ask a teacher, parent or coach when you are unsure.</p>
+<p>A model can repeat stereotypes or overlook people and leagues. Include a range of examples and check claims about groups. Check each quote and statistic in an original source. Credit sources and use your own writing or artwork when a project calls for it. Follow school rules about AI help. For an injury or unsafe activity, talk to a trusted adult. Real-world coaching decisions belong with a coach or other qualified adult.</p>
+<h3 id="before-you-share">Before you share</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+I used a permitted tool and followed classroom rules.</li>
+<li><input type="checkbox" disabled="" />
+I left personal information and private images out.</li>
+<li><input type="checkbox" disabled="" />
+I checked names, numbers, quotes and links.</li>
+<li><input type="checkbox" disabled="" />
+I used original or permission-cleared material and gave credit.</li>
+<li><input type="checkbox" disabled="" />
+I can explain which parts I wrote, which parts I checked and how AI helped.</li>
+</ul>
+<p><strong>Next move.</strong> Try one fictional recap, then check one real claim against an official source. If a calculator, rulebook or coach can answer directly, start there.</p>
+<h2 id="infographic-content-draft">Infographic content draft</h2>
+<h3 id="what-happens-between-your-prompt-and-the-reply">What happens between your prompt and the reply?</h3>
+<p><strong>Five key ideas</strong></p>
+<ol type="1">
+<li>A <strong>prompt</strong> gives the task, audience and limits.</li>
+<li>A <strong>token</strong> is a small piece of text.</li>
+<li>An <strong>LLM</strong> learns language patterns during training.</li>
+<li>An LLM predicts one token at a time to build a <strong>reply</strong>.</li>
+<li>A person checks facts using <strong>evidence</strong> such as an official box score.</li>
+</ol>
+<p><strong>Diagram.</strong> Use six boxes connected by arrows. Company → Model family → Specific model → App → Feature → Reply. Label the first four boxes “The organization,” “Related models,” “A trained version,” and “Where you ask.” For the feature and reply boxes, use “Write a recap” and “Draft text.” Draw a separate arrow from “Official box score” to a “You verify” box so the evidence check reads as a real step.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Five things to watch for</th>
+<th>Five ways to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>An invented final score</td>
+<td>Open the official box score and compare teams, date and result.</td>
+</tr>
+<tr class="even">
+<td>Private details in a screenshot</td>
+<td>Use an invented example and leave personal details out.</td>
+</tr>
+<tr class="odd">
+<td>An unfair generalization about who plays well</td>
+<td>Look for stereotypes and choose specific examples backed by evidence.</td>
+</tr>
+<tr class="even">
+<td>A tempting logo, photo or quotation you cannot reuse</td>
+<td>Make original work or check reuse permission and credit.</td>
+</tr>
+<tr class="odd">
+<td>Advice that affects safety or injuries</td>
+<td>Ask a trusted adult, coach or qualified professional.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Layout.</strong> Put the diagram across the middle of a vertical, cream-colored page. Use a readable dark headline, warm orange court lines and plain labels. Place “Watch for” and “Check” in side-by-side columns on a large page, stacked on mobile. Use numbers and words in addition to icons. Give the diagram the text alternative “A company may build several related models. You use a particular model through an app or feature and check its reply against evidence.”</p>
+<h2 id="presentation-outline-draft">Presentation outline draft</h2>
+<h3 id="1-ai-full-court">1. AI Full Court</h3>
+<ul>
+<li>Audience: basketball fans ages 12–15.</li>
+<li>Goal: try a prompt, choose a tool and check a reply.</li>
+<li><strong>Visual.</strong> Existing basketball hoop hero image with its credit.</li>
+<li><strong>Speaker notes.</strong> Ask students what they might want an AI assistant to do for a team, fan club or school project. Use invented examples throughout the lesson.</li>
+</ul>
+<h3 id="2-finish-the-sentence">2. Finish the sentence</h3>
+<ul>
+<li>“She took the shot and the ball hit the ___.”</li>
+<li>Try “rim” and “backboard.”</li>
+<li><strong>Visual.</strong> Two selectable answer cards.</li>
+<li><strong>Speaker notes.</strong> Let people offer more than one plausible answer. Point out how the earlier words help them guess.</li>
+</ul>
+<h3 id="3-meet-the-token">3. Meet the token</h3>
+<ul>
+<li>A token can be a word, part of a word or punctuation.</li>
+<li>A model builds a reply one token at a time.</li>
+<li><strong>Visual.</strong> Example chunks of a short basketball sentence.</li>
+<li><strong>Speaker notes.</strong> Explain that the slide shows example chunks. Different models may divide the same sentence differently.</li>
+</ul>
+<h3 id="4-training-and-context">4. Training and context</h3>
+<ul>
+<li>Training teaches language patterns from many examples.</li>
+<li>Context is the material available for this reply.</li>
+<li><strong>Visual.</strong> “During training” and “During your request” cards.</li>
+<li><strong>Speaker notes.</strong> Use a coach who has seen many plays and a coach looking at today’s play card to illustrate the two ideas.</li>
+</ul>
+<h3 id="5-who-does-what">5. Who does what?</h3>
+<ul>
+<li>Company, model family, model, app and feature.</li>
+<li>You use an app to reach a model or a tool.</li>
+<li><strong>Visual.</strong> Ecosystem diagram from the infographic.</li>
+<li><strong>Speaker notes.</strong> Walk left to right through the diagram. Explain that an app may give you access to several tools and may change which ones are available.</li>
+</ul>
+<h3 id="6-play-the-prediction-game">6. Play the prediction game</h3>
+<ul>
+<li>Choose the most likely next word for three sample sentences.</li>
+<li>Review the shown probabilities after each choice.</li>
+<li><strong>Visual.</strong> AI Full Court prediction game.</li>
+<li><strong>Speaker notes.</strong> Explain that the site uses examples written for this activity and does not send a question to an AI service.</li>
+</ul>
+<h3 id="7-what-can-a-tool-help-with">7. What can a tool help with?</h3>
+<ul>
+<li>Draft a fictional recap or explain a basketball term.</li>
+<li>Summarize invented stats or help plan a design.</li>
+<li><strong>Visual.</strong> Recap, explanation and simple chart from fictional data.</li>
+<li><strong>Speaker notes.</strong> Ask students which parts of each example they could check. Compare an assistant’s math with a calculator.</li>
+</ul>
+<h3 id="8-match-the-tool-to-the-task">8. Match the tool to the task</h3>
+<ul>
+<li>Use an official source for facts about a real game.</li>
+<li>Use a calculator for numbers and a text assistant for a draft.</li>
+<li><strong>Visual.</strong> Tool Finder result for a score-checking scenario.</li>
+<li><strong>Speaker notes.</strong> Give two jobs. Ask students why they would use different tools to draft a recap and find an actual score.</li>
+</ul>
+<h3 id="9-build-a-better-prompt">9. Build a better prompt</h3>
+<ul>
+<li>Give a task, audience and source material.</li>
+<li>Specify a format and a limit.</li>
+<li><strong>Visual.</strong> “Help me practice” and an annotated Prompt Lab result.</li>
+<li><strong>Speaker notes.</strong> Have a pair use the existing Prompt Lab to change one field. Ask what changed in the request and what they would ask a coach to review.</li>
+</ul>
+<h3 id="10-check-a-confident-answer">10. Check a confident answer</h3>
+<ul>
+<li>A reply can sound convincing and still contain an error.</li>
+<li>Verify teams, date and score in an official record.</li>
+<li><strong>Visual.</strong> Fictional 48–44 box score and a clearly labeled incorrect recap.</li>
+<li><strong>Speaker notes.</strong> Let the class find the mismatch. In another example, ask the model to point to the source and open that source yourself.</li>
+</ul>
+<h3 id="11-protect-personal-information">11. Protect personal information</h3>
+<ul>
+<li>Use made-up names and sample numbers.</li>
+<li>Keep faces, locations and messages out of prompts.</li>
+<li><strong>Visual.</strong> A fictional stat line beside a privacy checklist.</li>
+<li><strong>Speaker notes.</strong> Ask the group to replace a private team roster with neutral labels such as “Team A.” Explain that students need adult permission and should follow school and service age rules.</li>
+</ul>
+<h3 id="12-think-about-fairness-and-credit">12. Think about fairness and credit</h3>
+<ul>
+<li>Check who is represented and how.</li>
+<li>Use permitted images and give credit.</li>
+<li>Follow classroom AI rules.</li>
+<li><strong>Visual.</strong> Diverse fictional team cards and a sample image credit.</li>
+<li><strong>Speaker notes.</strong> Discuss why a generated article might overlook a league. Ask students to propose an extra example based on a public source.</li>
+</ul>
+<h3 id="13-use-the-guide-on-your-own">13. Use the guide on your own</h3>
+<ul>
+<li>Search the glossary and copy one prompt.</li>
+<li>Pick a use case and name one thing to verify.</li>
+<li><strong>Visual.</strong> Glossary search and a sample prompt.</li>
+<li><strong>Speaker notes.</strong> Offer the printable draft as an offline path. Let students complete the exercise with paper or the local site.</li>
+</ul>
+<h3 id="14-exit-ticket">14. Exit ticket</h3>
+<ul>
+<li>Define a token in one sentence.</li>
+<li>Give a safe prompt for one fictional basketball task.</li>
+<li>Name a source for checking a real claim.</li>
+<li><strong>Visual.</strong> Three short questions over a court-line background.</li>
+<li><strong>Speaker notes.</strong> Students can answer on paper. Keep responses local. Review the difference between a definition, a fictional sample and evidence for a real event.</li>
+</ul>
+<h2 id="website-copy">Website copy</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Copy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Homepage hero</td>
+<td>Learn how AI writes, build a better prompt and check an answer with basketball examples.</td>
+</tr>
+<tr class="even">
+<td>About</td>
+<td>For basketball fans ages 12–15. Work with fictional teams, try the prediction game and practice checking claims.</td>
+</tr>
+<tr class="odd">
+<td>LLMs 101</td>
+<td>Follow a reply from the first token to the final sentence. Use the glossary if a term is new.</td>
+</tr>
+<tr class="even">
+<td>Compare tools</td>
+<td>Start with your job. Choose an official source for a real score and a calculator for arithmetic. Use an adult-approved assistant for creative drafts.</td>
+</tr>
+<tr class="odd">
+<td>Tool Finder</td>
+<td>Pick what you want to do. Get a tool type and one thing to check before using it.</td>
+</tr>
+<tr class="even">
+<td>Prompt library</td>
+<td>Search for a task, change the sample details and copy your prompt. Keep examples fictional or public.</td>
+</tr>
+<tr class="odd">
+<td>Responsible use</td>
+<td>Check the details, protect private information and follow the rules of your school and tool.</td>
+</tr>
+<tr class="even">
+<td>Resources</td>
+<td>Read the guide draft, use the infographic text or lead a discussion with the slide outline.</td>
+</tr>
+<tr class="odd">
+<td>Final action</td>
+<td>Try one fictional recap. Then check each detail against the sample score.</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
